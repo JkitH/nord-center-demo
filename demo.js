@@ -15,6 +15,13 @@ const now = () => Date.now() / 1000;
 const walk = (v, lo, hi, step) => clamp(v + (Math.random() - 0.5) * 2 * step, lo, hi);
 const poisson = (lam) => { let n = 0, p = Math.exp(-lam), s = p, u = Math.random(); while (u > s && n < 50) { n++; p *= lam / n; s += p; } return n; };
 const WK = "日一二三四五六";
+const EN = D.lang === "en";
+const TX = EN ? { gen: "Model generating", doing: ["Model generating", "Model generating", "Tool: execute_code", "Tool: web_search", "Tool: read_file", "Waiting on tool", "API call #N completed"],
+    act: "Demo: applied on screen only — no real settings were changed", nope: "Not available in the demo", badge: "Demo · fake data",
+    tip: "This is a demo of the Nord Center war room: the data is fake and updates itself every 5 seconds. Buttons only act on this page and never reach a real machine." }
+  : { gen: "模型輸出中", doing: ["模型輸出中", "模型輸出中", "跑工具 execute_code", "跑工具 web_search", "跑工具 read_file", "等工具回應", "API call #N completed"],
+    act: "展示版：只在畫面上套用，不會真的改設定", nope: "展示版沒有這個動作", badge: "展示版 · 假資料",
+    tip: "這是 Nord Center 戰情室的展示版：資料是假的，畫面每 5 秒自己更新；按鈕只在這頁演，不會連到任何機器。" };
 
 /* ── 時間平移：數字時間戳、ISO、各種日期／時刻標籤 ── */
 const tpe = (t) => new Date((t + TZ) * 1000);                         // 台北牆上時間（用 UTC 欄位讀）
@@ -35,6 +42,8 @@ function shiftStr(s, key) {
   if ((m = s.match(/^(\d{2})-(\d{2}) (\d{2}):(\d{2})$/))) { const d = loc(fromTpe(Y0, +m[1], +m[2], +m[3], +m[4]) + SHIFT); return `${two(d.getMonth() + 1)}-${two(d.getDate())} ${two(d.getHours())}:${two(d.getMinutes())}`; }
   if ((m = s.match(/^(\d{2})-(\d{2})$/)) && +m[1] <= 12) { const [mo, d] = dayShift(+m[1], +m[2]); return `${two(mo)}-${two(d)}`; }
   if ((m = s.match(/^(\d{1,2})\/(\d{1,2})( 週[日一二三四五六])?$/))) { const [mo, d, w] = dayShift(+m[1], +m[2]); return `${mo}/${d}` + (m[3] ? " 週" + WK[w] : ""); }
+  if (/^(今天 |Today |本週 |This week )?\d{1,2}\/\d{1,2}(–\d{1,2}\/\d{1,2})?( 週[日一二三四五六])?$/.test(s))     // 「今天 12/16 週三」「本週 12/14–12/20」「11/30–12/6」
+    return s.replace(/(\d{1,2})\/(\d{1,2})/g, (x, a, b) => { const [mo, d] = dayShift(+a, +b); return `${mo}/${d}`; }).replace(/週[日一二三四五六]$/, () => "週" + WK[dayShift(+s.match(/(\d{1,2})\/(\d{1,2})/)[1], +s.match(/(\d{1,2})\/(\d{1,2})/)[2])[2]]);
   if ((m = s.match(/^(\d{2}):(\d{2})$/)) && key !== "sched") { const b = tpe(T0), d = loc(fromTpe(b.getUTCFullYear(), b.getUTCMonth() + 1, b.getUTCDate(), +m[1], +m[2]) + SHIFT); return `${two(d.getHours())}:${two(d.getMinutes())}`; }
   if (key === "hours" && /^\d{2}$/.test(s)) return two((((+s + HSH) % 24) + 24) % 24);
   if ((m = s.match(/^(.*) · (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{1,2}) (\d{2}):(\d{2})$/))) {
@@ -96,7 +105,7 @@ function simBeats(t) {
 }
 
 /* ── 模擬：正在跑的排程（live.json） ── */
-const DOING = ["模型輸出中", "模型輸出中", "跑工具 execute_code", "跑工具 web_search", "跑工具 read_file", "等工具回應", "API call #N completed"];
+const DOING = TX.doing;
 L.running = L.running || []; L.work = L.work || [];
 L.running.forEach((j) => (j._len = (j.elapsed || 60) + rnd(120, 600)));
 const svcOf = (m) => (/claude/.test(m) ? "claude" : /inkling|press-/.test(m) ? "jaipc" : /local|flash-next|omlx/i.test(m) ? "omlx" : "ollama");
@@ -104,7 +113,7 @@ function startJob(t, from) {
   const p = from || pick(POOL); if (!p) return null;
   const busy = new Set(L.running.map((j) => j.job_id)); if (busy.has(p[2]) && !from) return null;
   const model = String(p[3] || "deepseek-v4.1-flash").replace(/:.*$/, "");
-  return { agent: p[0], job: p[1], job_id: p[2], kind: "cron", started: t, elapsed: 0, idle: 0, doing: "模型輸出中", wait: null, model, svc: svcOf(model), out: 0, calls: 0, _len: rnd(90, 720) };
+  return { agent: p[0], job: p[1], job_id: p[2], kind: "cron", started: t, elapsed: 0, idle: 0, doing: TX.gen, wait: null, model, svc: svcOf(model), out: 0, calls: 0, _len: rnd(90, 720) };
 }
 let firstFill = true;
 function simJobs(t) {
@@ -147,10 +156,10 @@ function simCenter(t) {
     C.load.ts = Math.round(t); C.load.gpu = hw.gpu;
     C.load.db5 = (N.models || []).reduce((a, m) => a + m.beats.filter((b) => b > t - 300).length, 0) || C.load.db5;
     (C.load.items || []).forEach((it) => {
-      if (it.k === "gpu") { it.t = it.t.replace(/顯卡 \d+%/, "顯卡 " + Math.round(hw.gpu * 100) + "%"); it.d = it.d.replace(/做完 \d+ 單/, "做完 " + C.load.db5 + " 單");
+      if (it.k === "gpu") { it.t = it.t.replace(/(顯卡|GPU) \d+%/, (x, a) => a + " " + Math.round(hw.gpu * 100) + "%"); it.d = it.d.replace(/做完 \d+ 單/, "做完 " + C.load.db5 + " 單").replace(/^\d+ jobs done/, C.load.db5 + " jobs done");
         (it.own || []).forEach((o, i) => (o.pct = +clamp(i === 0 ? hw.gpu * rnd(0.75, 0.9) : o.pct * rnd(0.8, 1.2), 0, 1).toFixed(3))); }
-      if (it.k === "cpu") it.t = it.t.replace(/處理器 \d+%/, "處理器 " + Math.round(hw.cpu * 100) + "%");
-      if (it.k === "mem") it.t = it.t.replace(/剩 \d+ GB/, "剩 " + Math.round(hw.ram_free) + " GB");
+      if (it.k === "cpu") it.t = it.t.replace(/(處理器|CPU) \d+%/, (x, a) => a + " " + Math.round(hw.cpu * 100) + "%");
+      if (it.k === "mem") it.t = it.t.replace(/剩 \d+ GB/, "剩 " + Math.round(hw.ram_free) + " GB").replace(/\d+ GB free/, Math.round(hw.ram_free) + " GB free");
     });
   }
   (C.procs || []).forEach((pr) => (pr.cpu = Math.round(clamp(pr.cpu * rnd(0.75, 1.3), 1, 95))));
@@ -194,8 +203,8 @@ function onPost(path, body) {
     if (body.act === "cancel") L.running = L.running.filter((j) => j.job_id !== body.job);
     return { ok: true };
   }
-  if (path === "act") return { ok: true, msg: "展示版：只在畫面上套用，不會真的改設定" };
-  return { ok: false, error: "展示版沒有這個動作" };
+  if (path === "act") return { ok: true, msg: TX.act };
+  return { ok: false, error: TX.nope };
 }
 
 /* ── 接走 fetch ── */
@@ -223,7 +232,7 @@ window.fetch = async (input, init) => {
 
 /* ── 角落的「展示版」標籤 ── */
 addEventListener("DOMContentLoaded", () => {
-  const b = document.createElement("div"); b.className = "demo-badge"; b.textContent = "展示版 · 假資料"; b.title = "這是 Nord Center 戰情室的展示版：資料是假的，畫面每 5 秒自己更新；按鈕只在這頁演，不會連到任何機器。";
+  const b = document.createElement("div"); b.className = "demo-badge"; b.textContent = TX.badge; b.title = TX.tip;
   const st = document.createElement("style");
   st.textContent = ".demo-badge{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;padding:5px 12px;border-radius:999px;background:rgba(20,22,26,.78);color:#fff;font:600 12px/1.2 -apple-system,BlinkMacSystemFont,'PingFang TC',sans-serif;letter-spacing:.04em;pointer-events:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}@media (max-width:1079px){.demo-badge{bottom:calc(74px + env(safe-area-inset-bottom))}}";
   document.head.appendChild(st); document.body.appendChild(b);

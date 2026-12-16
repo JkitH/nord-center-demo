@@ -1,8 +1,12 @@
-# Nord Center 戰情室 · 展示版
+# Nord Center · War Room demo
 
-算力中心戰情室的展示版本：**資料全部是假的**（排程名、代理名、容器、裝置、金額都換過），但動態照常——
-開頁時時間會對齊到現在，之後每 5 秒接單心跳、正在跑的排程、硬體負荷、流量、收入都會自己變。
+A demo of a personal compute "war room" dashboard — a Mac Studio running local models, earning on a
+compute marketplace, plus Hermes agents, cron jobs, connected machines and costs.
 
-- 線上看：https://jkith.github.io/nord-center-demo/
-- 按鈕（移除、手動停／跑排程、套用設定）只在頁面上模擬，不會連到任何機器。
-- `demo.js` 是前端的假伺服器，接走頁面的 `fetch`；`demo-data.js` 是去識別化後的資料。
+**All data is fake** (job names, agents, containers, devices and amounts have been replaced), but the page
+is fully live: on load, every timestamp is shifted to *now*, and from then on job heartbeats, running cron
+jobs, GPU/CPU load, network traffic and earnings keep moving every 5 seconds.
+
+- Live: https://jkith.github.io/nord-center-demo/ · 中文版：https://jkith.github.io/nord-center-demo/zh/
+- Buttons (dismiss, hold-to-stop a job, apply settings) only act on the page — nothing reaches a real machine.
+- `demo.js` is an in-browser fake server that takes over the page's `fetch`; `demo-data.js` is the anonymized data.
