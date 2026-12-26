@@ -512,6 +512,15 @@ body.first .dc .stk, body.first .dc .co, body.enter .dc .stk, body.enter .dc .co
 .hub .nd span { font-size: 11.5px; color: var(--t3); white-space: nowrap; }
 .hub .nd.me { min-width: 160px; padding: 14px 18px; background: linear-gradient(160deg, var(--navy-a), var(--navy-c)); color: #fff; box-shadow: var(--e2); }
 .hub .nd.me span { color: var(--n3); }
+.hub { --w: 204px; --h: 60px; } .hub.t { --h: 46px; }
+.hub svg { inset: auto; top: calc(var(--h) / 2); height: calc(100% - var(--h)); width: calc(50% - 80px - var(--w)); }
+.hub svg.l { left: var(--w); } .hub svg.r { right: var(--w); }
+.hub .nd.me { width: 160px; }
+.hub .nd:is(.l, .r) { width: var(--w); height: var(--h); padding: 0 8px; grid-template-columns: minmax(0, 1fr); align-content: center; top: calc(var(--h) / 2 + (100% - var(--h)) * var(--y)); transform: translateY(-50%); }
+.hub .nd.l { left: 0; } .hub .nd.r { right: 0; }
+.hub .nd:is(.l, .r):hover { transform: translateY(calc(-50% - 1px)); }
+.hub.t .nd:is(.l, .r) { gap: 0; border-radius: 14px; } .hub.t .nd:is(.l, .r) b { line-height: 19px; } .hub.t .nd:is(.l, .r) > span { line-height: 16px; }
+.hub .nd b, .hub .nd > span { max-width: 100%; } .hub .nd em { font-style: normal; } .hub .nd em, .hub .nd > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .dgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .dgrid .dv { display: grid; gap: 2px; padding: 10px 12px; border-radius: 14px; background: var(--surface-2); text-align: left; align-content: start; }
 .dgrid .dv b { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 13.5px; }
@@ -1238,6 +1247,150 @@ button.job.spj { cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .sphud > div { width: 176px; } .sphud b { font-size: 24px; } .sphud span { font-size: 13px; } .spcap { left: 220px; right: 220px; }
 }
 @media (max-width: 374px) { .hh.orb .hv { font-size: 26px; } .spc.hero { width: 316px; height: 316px; margin: -158px 0 0 -158px; } }
+:root { --pk-p: 18px; --pk-pb: 16px; --pk-th: 20px; --pk-hg: 12px; --pk-nh: 36px; --pk-nm: 6px; --pk-rd: 20px; --pk-ch: 46px; --pk-rg: 58px; --pk-ih: 76px; --pk-nf: 32px; }
+#v-ops .pk { gap: 14px; grid-auto-rows: auto; align-items: stretch; }
+@media (min-width: 720px) { :root { --pk-rg: 72px; --pk-ih: 84px; } #v-ops .pk { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; } }
+@media (min-width: 1080px) { :root { --pk-p: 24px; --pk-pb: 22px; --pk-th: 22px; --pk-hg: 16px; --pk-nh: 44px; --pk-nm: 8px; --pk-rd: 22px; --pk-ch: 62px; --pk-rg: 82px; --pk-ih: 86px; --pk-nf: 38px; } #v-ops .pk { gap: 24px; } }
+#v-ops .pk > .k { align-self: stretch; }
+#v-ops .pk > :is(.p, .c, .l) { display: flex; flex-direction: column; min-height: 0; padding: var(--pk-p) var(--pk-p) var(--pk-pb); border-radius: var(--pk-rd); }
+#v-ops .pk > #k-kg { display: block; padding: 0; }
+#v-ops .pk > .l { background: linear-gradient(180deg, var(--card-a), var(--card-b)); box-shadow: var(--e2); transition: transform .22s var(--ease), box-shadow .25s var(--ease); }
+@media (hover: hover) { #v-ops .pk > .l:hover { transform: translateY(-2px); box-shadow: var(--e2h); } }
+body.arr #v-ops .pk > :is(.p, .c, .l):not(#k-kg) { padding-top: 54px; transition: none; }
+body.arr #v-ops .pk > :is(#k-hero, #k-kg) > .arr-w { display: none; }
+#v-ops .pk > .mz { position: absolute; align-self: start; height: auto; }
+#v-ops .pk > .mz :is(.dc, .oc-b, .hub, .kg.bleed) { content-visibility: hidden; }
+#v-ops .pk :is(.ph, .kt, .lh) { flex: none; align-items: center; min-height: var(--pk-th); padding: 0; line-height: var(--pk-th); }
+#v-ops .pk .kt { white-space: nowrap; }
+#v-ops .pk :is(.ph, .lh) { margin: 0 0 var(--pk-hg); }
+#v-ops .pk :is(.ph, .lh) h3 { font-size: 17px; line-height: var(--pk-th); white-space: nowrap; }
+#v-ops .pk .ph .q { width: 20px; height: 20px; }
+#v-ops .pk .lh span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#v-ops .pk .c .kv, #v-ops .pk .c .krow { flex: none; height: var(--pk-nh); margin-top: var(--pk-nm); line-height: var(--pk-nh); }
+#v-ops .pk .c .krow { gap: 8px; }
+#v-ops .pk .c .krow > :not(.kv) { order: 2; flex: none; margin-left: auto; }
+#v-ops .pk .c .kv { font-size: calc(var(--pk-nf) * var(--k, 1)); }
+#v-ops .pk .c .krow svg { width: calc(44px * var(--k, 1)); height: calc(44px * var(--k, 1)); }
+#v-ops .pk .c .krow .kv { margin-top: 0; }
+#v-ops .pk .c .kv[style*="font-size"] { --ft: 22px; display: block; font-size: calc(var(--ft) * var(--k, 1)) !important; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#v-ops .pk .c .ks { flex: none; margin-top: 2px; line-height: 19px; white-space: normal; text-wrap: balance; }
+#v-ops .pk .c.lng .kv[style*="font-size"] { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: 15px !important; line-height: calc(var(--pk-nh) / 2); letter-spacing: 0; white-space: normal; overflow-wrap: anywhere; }
+#v-ops .pk .big { height: 1em; }
+#v-ops .pk .kg { margin-top: auto; padding-top: 10px; }
+#v-ops .pk .kg.bleed { flex: none; height: var(--pk-ch); margin: auto calc(-1 * var(--pk-p)) calc(-1 * var(--pk-pb)); padding: 0; }
+#v-ops .pk .kg.bleed > svg { height: 100% !important; }
+@media (min-width: 1080px) {
+  #v-ops .pk :is(.ph, .lh) h3 { font-size: 19px; }
+  #v-ops .pk .c .kv[style*="font-size"] { --ft: 26px; }
+}
+@media (max-width: 719px) {
+  .mtop .clock { min-width: 0; flex-wrap: wrap; justify-content: flex-end; height: 24px; overflow-y: clip; } .mtop .clock > :not(.live) { line-height: 24px; }
+  #v-ops .pk .c:not(.wd) .kt.tg { row-gap: 6px; }
+  #v-ops .pk .c:not(.wd) .ks { font-size: 12px; letter-spacing: -.02em; }
+  #v-ops .pk #k-now .nx { gap: 6px; letter-spacing: -.02em; }
+  #v-ops .pk #k-unit:not(.wd) .kt { font-size: 12px; letter-spacing: -.035em; }
+  #v-ops .pk #k-mem .kg .ks { margin-top: 1px !important; }
+}
+#v-ops .pk :is(#cag, #cjob, #k-mu .kg, #k-procs .kg) { flex: 1 1 auto; min-height: 0; margin-top: 0; padding: 6px 0 0 !important; }
+#v-ops .pk #cjob { display: flex; flex-direction: column; justify-content: space-evenly; }
+#v-ops .pk :is(#cag, #k-mu .kg, #k-procs .kg) { display: grid; grid-template-columns: fit-content(45%) minmax(0, 1fr) auto; column-gap: 12px; grid-auto-rows: minmax(25px, auto); }
+#v-ops .pk .c:not(.wd):is(#k-cag, #k-mu, #k-procs) .kg { column-gap: 8px; }
+#v-ops .pk .c:is(#k-mu, #k-procs, #k-cag):not(.wd) .kg { grid-template-columns: minmax(0, 1fr) auto; } #v-ops .pk :is(#k-mu, #k-procs, #k-cag):not(.wd) .hb i { display: none; }
+#v-ops .pk .c .hb { grid-column: 1 / -1; grid-template-columns: subgrid !important; column-gap: 12px; min-height: 0; }
+#v-ops .pk .c .hb > span:first-child { -webkit-line-clamp: 3; line-height: 1.2; overflow-wrap: anywhere; }
+#v-ops .pk .c:is(#k-mu, #k-procs, #k-cag):not(.wd) .hb > span:first-child { font-size: 12px; letter-spacing: -.035em; }
+#v-ops .pk #cag-l { position: absolute; top: var(--pk-p); right: calc(var(--pk-p) + 16px); margin: 0 !important; line-height: var(--pk-th); }
+body.arr #v-ops .pk #cag-l { top: 54px; }
+#v-ops .pk :is(.kt.tg ~ #cag-l, .c:not(.wd) > #cag-l) { position: static; margin-top: 2px !important; line-height: 19px; }
+#v-ops .pk #cjob .li { flex: 1 1 auto; max-height: 56px; min-height: 36px; padding: 2px 0 !important; }
+#v-ops .pk #cjob .li .l2 { line-height: 1.35; }
+#v-ops .pk :is(#cjob, #cag, #k-mu .kg) > .ks:only-child { grid-column: 1 / -1; margin: auto; }
+#v-ops .pk > :is(.p, .c, .l) > .kt[data-err] + .ks { margin: auto; }
+#v-ops .pk #k-jpa > .ks, #v-ops .pk #k-cron > .ks { margin-top: auto; }
+#v-ops .pk .chipsl { margin-top: auto; padding-top: 10px; }
+#v-ops .pk :is(#k-nas, #k-cron) .krow > svg { position: absolute; right: var(--pk-p); bottom: var(--pk-pb); width: auto; height: clamp(var(--pk-rg), calc(100% - 140px), 136px); aspect-ratio: 1; }
+#v-ops .pk .md:is(#k-nas, #k-cron) .krow > svg { height: clamp(var(--pk-rg), calc(100% - 140px), 190px); }
+#v-ops .pk :is(#k-nas, #k-cron):not(.wd):has(.kt.tg) .krow > svg { height: 46px; }
+body.arr #v-ops .pk > :is(#k-nas, #k-cron) .krow > svg { height: 64px; }
+body.arr #v-ops .pk > .md .kt ~ .hwp { top: 48px !important; height: 82px !important; } body.arr #v-ops .pk > .md .kt ~ .hwp.fanw { top: 46px !important; width: min(126px, calc(100% - 200px)); height: auto !important; }
+#v-ops .pk #k-nas > .ks { margin-top: auto; }
+#v-ops .pk #k-db:has(.chipsl:empty) .kv .u { position: absolute; left: var(--pk-p); bottom: var(--pk-pb); margin: 0; font: 400 12.5px/19px var(--sans); letter-spacing: 0; color: var(--t3); }
+#v-ops .pk .hwp { top: calc(var(--pk-p) + var(--pk-th) + 3px); right: var(--pk-p); height: var(--pk-ih); max-width: calc(100% - 2 * var(--pk-p) - 92px); }
+#v-ops .pk .hwp.fanw { width: min(calc(var(--pk-ih) * 1.42), calc(100% - 2 * var(--pk-p) - 88px)); height: auto; max-width: none; }
+#v-ops .pk .kt.tg ~ .hwp { top: calc(var(--pk-p) + var(--pk-th) + 3px) !important; height: var(--pk-ih) !important; }
+#v-ops .pk .kt.tg ~ .hwp.fanw { height: auto !important; }
+#v-ops .pk .md .kt:not(.tg) ~ .hwp { top: 14px; right: calc(var(--pk-p) + 16px); height: 92px; max-width: none; }
+#v-ops .pk .md .kt:not(.tg) ~ .hwp.fanw { top: 10px; width: min(142px, calc(100% - 188px)); height: auto; }
+#v-ops .pk #k-disk .kg .ks > span { white-space: nowrap; }
+#v-ops .pk #k-omlx.wd > .ks { position: absolute; right: var(--pk-p); top: calc(var(--pk-p) + var(--pk-th) + var(--pk-nm)); margin: 0; line-height: calc(var(--pk-nh) + 8px); }
+#v-ops .pk #k-omlx.wd:has(> .ks) .kv { margin-right: 62px; }
+body.arr #v-ops .pk #k-omlx.wd > .ks { top: calc(54px + var(--pk-th) + var(--pk-nm)); }
+@media (min-width: 720px) and (max-width: 1079px) { #v-ops .pk .c.wd:not(.md) .chipsl { gap: 4px; padding-top: 6px; } #v-ops .pk .c.wd:not(.md) .mchip { height: 22px; padding: 0 9px; } }
+#v-ops .pk .c:not(.wd) .chipsl { gap: 4px; padding-top: 6px; }
+#v-ops .pk .c:not(.wd) .mchip { display: block; width: 100%; height: 18px; line-height: 18px; padding: 0; background: none; font-size: 11.5px; letter-spacing: -.035em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #v-ops .pk .c:not(.wd) .mchip .st { display: inline-block; margin: 0 5px 1px 0; }
+#v-ops .pk #k-act .kg.bleed { flex: 1 1 auto; min-height: 44px; max-height: 150px; margin: 12px 0 0; }
+#v-ops .pk #k-now .jobs { flex: 1 1 auto; align-content: space-evenly; }
+#v-ops .pk #k-now .job { padding: 6px 0; }
+@media (max-width: 1079px) { #v-ops .pk #k-now .job { padding: 4px 0; } }
+#v-ops .pk #k-now .nx { flex: none; margin-top: auto; }
+#v-ops .pk #k-stk .jobs { flex: 1 1 auto; display: flex; flex-direction: column; margin-top: 4px; }
+#v-ops .pk #k-stk .job { flex: 1 1 auto; min-height: 50px; max-height: 84px; padding: 4px 0; align-content: center; }
+#v-ops .pk #k-stk .jd { -webkit-line-clamp: 2; text-wrap: balance; }
+#v-ops .pk #k-stk .spj .jn { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; white-space: normal; line-height: 1.35; }
+#v-ops .pk #k-stk .cause b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; white-space: normal; line-height: 1.35; }
+#v-ops .pk #k-stk .duo .big { font-size: calc(46px * var(--k, 1)); }
+#v-ops .pk #k-stk .duo { flex: none; margin-bottom: 6px; }
+#v-ops .pk .oc { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+#v-ops .pk .oc-g { flex: 1 1 auto; align-items: stretch; }
+#v-ops .pk .oc-l { align-content: stretch; grid-template-rows: auto minmax(0, 1fr); }
+@container (min-width: 680px) { #v-ops .pk .oc-g.ok .oc-l { grid-template-rows: minmax(0, 1fr); } #v-ops .pk .oc-g.ok .oc-t { align-self: end; } }
+#v-ops .pk .oc-f { flex: none; margin-top: 14px; }
+#v-ops .pk .oc-l > div:not(.oc-t) { display: flex; flex-direction: column; min-height: 0; }
+#v-ops .pk .oc-b { flex: 1 1 auto; height: auto; min-height: 52px; grid-template-rows: minmax(0, 1fr); }
+#v-ops .pk .k:not(.wide) .dc:has(.col:nth-child(12)) .col:nth-last-child(even) .lb { visibility: hidden; }
+#v-ops .pk .k:not(.wide) .dc:has(.col:nth-child(12)) .col:last-child .lb { justify-self: end; }
+#v-ops .pk #k-day .dcw { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; gap: 12px; }
+#v-ops .pk #k-day .dc, #v-ops .pk #cbars .dc { flex: 1 1 auto; min-height: 141px; grid-template-rows: minmax(0, 1fr); }
+#v-ops .pk .dc .col { grid-template-rows: minmax(0, 1fr) 16px !important; height: 100%; }
+#v-ops .pk #k-cday .duo { flex: none; margin-bottom: 12px; }
+#v-ops .pk #cbars { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+#v-ops .pk .flow { flex: 1 1 auto; }
+#v-ops .pk .fa { grid-auto-rows: minmax(38px, 1fr); }
+#v-ops .pk .fa-r { min-height: 38px; }
+#v-ops .pk .hub { flex: 1 1 auto; height: auto; min-height: 222px; }
+#v-ops .pk .dgrid { flex: 1 1 auto; grid-auto-rows: minmax(54px, auto); align-content: stretch; }
+#v-ops .pk .dgrid .dv:last-child:nth-child(odd) { grid-column: 1 / -1; }
+#v-ops .pk .dgrid .dv { align-content: center; padding: 7px 12px; } #v-ops .pk .dgrid .dv > span { line-height: 1.35; }
+#v-ops .pk .cols2 { flex: 1 1 auto; columns: auto; display: grid; grid-auto-rows: minmax(33px, 1fr); }
+#v-ops .pk .cols2 .li, #v-ops .pk .cols2 .li + .li { min-height: 33px; box-shadow: none; }
+#v-ops .pk .cols2 .li + .li { box-shadow: inset 0 1px 0 var(--hair); }
+#v-ops .pk .wide:not(.tall) .cols2 { grid-auto-flow: column; grid-template-rows: repeat(var(--n, 5), minmax(33px, 1fr)); grid-template-columns: 1fr 1fr; column-gap: 40px; }
+#v-ops .pk .wide:not(.tall) .cols2 .li.c2 { box-shadow: none; }
+#v-ops .pk #k-tok .share-bar { flex: none; margin-top: 10px; }
+#v-ops .pk #k-tok .share-bar > i:only-child { display: none; }
+#v-ops .pk #k-tok .kg.two { flex: 1 1 auto; display: grid; grid-auto-rows: minmax(32px, 1fr); margin: 0; padding-top: 8px; column-gap: 32px; }
+#v-ops .pk #k-tok .li { min-height: 32px; }
+#v-ops .pk #k-tok.wide:not(.tall) .li:nth-child(2) { box-shadow: none; }
+#v-ops .pk #k-tok.tall .kg.two { grid-template-columns: 1fr; }
+#v-ops .pk #k-tok.xw { display: grid; grid-template: var(--pk-th) auto minmax(0, 1fr) / minmax(0, 5fr) minmax(0, 9fr); column-gap: 48px; }
+#v-ops .pk #k-tok.xw > .kt { grid-column: 1 / -1; }
+#v-ops .pk #k-tok.xw > .share-bar { align-self: end; margin: 12px 0 0; }
+#v-ops .pk #k-tok.xw > .kg.two { grid-area: 2 / 2 / 4 / 3; margin-top: var(--pk-nm); padding: 0; }
+#v-ops .pk #k-now.wide .jobs:has(> :nth-child(2)) { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+#v-ops .pk #k-now.wide .job:nth-child(2) { box-shadow: none; }
+@media (min-width: 720px) { #v-ops .pk #k-docker:not(.md) .ks { font-size: 12px; letter-spacing: -.035em; } }
+@media (min-width: 1080px) {
+  #v-ops .pk .md .kt:not(.tg) ~ .hwp { top: 32px; height: 96px; } #v-ops .pk .md .kt:not(.tg) ~ .hwp.fanw { top: 27px; width: min(150px, calc(100% - 200px)); height: auto; }
+  #v-ops .pk #k-tok:not(.wide):not(.tall) .kg.two { column-gap: 24px; } #v-ops .pk #k-tok:not(.wide):not(.tall) .li { gap: 7px; font-size: 12.5px; letter-spacing: -.015em; } #v-ops .pk #k-tok:not(.wide):not(.tall) .li .r { font-size: 12px; }
+  #v-ops .pk .c:not(.md) .sq { gap: 2px; }
+}
+@media (max-width: 413px) { .mtop { gap: 1.7vw; padding-right: 14px; } .mtop .bt { font-size: 4.6vw; } }
+@media (max-width: 369px) { .mtop .tage { display: none; } }
+@media (max-width: 379px) {
+  .mtop { padding-left: 14px; }
+  #v-ops .pk .c:not(.wd) .kt { gap: 4px; font-size: 12px; letter-spacing: -.02em; }
+  #v-ops .pk .c:not(.wd) .mchip { font-size: 11px; letter-spacing: -.045em; }
+}
 </style>
 </head>
 <body class="first" data-c="ops">
@@ -1881,7 +2034,7 @@ function dsumHTML(i) {
   const m = cmp[i], lab = (i === cmp.length - 1 ? "今天" : dayL[i]) + ((CO.day[i] || {}).part ? " · 資料不完整" : "");
   return `<div><span class="dl">${lab}</span><b class="n">${tok(allOf(m))}</b><span>全部 tokens<br>寫出 ${tok(outOf(m))}</span></div>
     <div><span>&nbsp;</span><b class="n">${(localShare(m) * 100).toFixed(1)}<span class="u">%</span></b><span>本機＋JAIPC${(m.l[2] || 0) + (m.p[2] || 0) >= 0.1 ? "<br>省 " + ntd((m.l[2] || 0) + (m.p[2] || 0)) : ""}</span></div>
-    <div><span>&nbsp;</span><b class="n"><span class="u" style="margin:0 2px 0 0">NT$</span>${int(m.c[0])}</b><span>雲端花費${m.tps ? ` · ${Math.round(m.tps)} tok/s` : ""}</span></div>`;
+    <div><span>&nbsp;</span><b class="n"><span class="u" style="margin:0 2px 0 0">NT$</span>${int(m.c[0])}</b><span>雲端花費${m.tps ? `<br>${Math.round(m.tps)} tok/s` : ""}</span></div>`;
 }
 const running = (name) => WORK.filter((j) => j.agent === name).length;
 const ACTS = {}, ACT_TXT = { run: ["restart", "放開就取消", "已開始重跑"], cancel: ["stop", "放開就取消", "已停掉這次"] };
@@ -2343,7 +2496,7 @@ function flowHi(e) { const f = $("#flow"); if (!f || !f.contains(e.target)) retu
 document.addEventListener("pointerover", flowHi); document.addEventListener("focusin", flowHi);
 document.addEventListener("pointerout", (e) => { const f = $("#flow"); if (f && f.contains(e.target) && !f.contains(e.relatedTarget)) f.classList.remove("hl"); });
 document.addEventListener("click", (e) => { const h = e.target.closest("[data-fp]"); if (!h) return; const id = h.dataset.fp, n = h.closest(".fp");
-  FLOW_OPEN.has(id) ? FLOW_OPEN.delete(id) : FLOW_OPEN.add(id); n.classList.toggle("open", FLOW_OPEN.has(id)); h.setAttribute("aria-expanded", FLOW_OPEN.has(id));
+  FLOW_OPEN.has(id) ? FLOW_OPEN.delete(id) : FLOW_OPEN.add(id); n.classList.toggle("open", FLOW_OPEN.has(id)); h.setAttribute("aria-expanded", FLOW_OPEN.has(id)); { const k = n.closest(".k"); if (k) { k._shape = ""; PK.check(); } }
   const t0 = performance.now(); (function tick() { drawFlow(); if (performance.now() - t0 < 460) requestAnimationFrame(tick); })(); });
 function drawFlow() {
   const f = $("#flow"); if (!f || !f.offsetWidth) return;
@@ -2375,7 +2528,7 @@ const costSel = () => costList()[CSEL];
 const costAgentsHTML = () => { const d = costSel(), rows = Object.entries(d.a).map(([k, [a, b]]) => [k, a + b]).filter((x) => x[1] > 0).sort((a, b) => b[1] - a[1]); const mx = rows.length ? rows[0][1] : 1;
   return rows.slice(0, 6).map(([k, v], i) => `<div class="hb${i ? "" : " top"}"><span>${esc(k)}</span><i style="width:${Math.max(2, (v / mx) * 100)}%"></i><span class="v">NT$${int(v)}</span></div>`).join("") || '<div class="ks">這段時間沒有花費</div>'; };
 const costJobsHTML = (n = 3) => { const J = (costSel().jobs || []).slice().sort((a, b) => b.twd - a.twd).slice(0, n);
-  return J.map((j) => `<div class="li" style="padding:6px 0"><span class="l2"><b>${esc(j.who)}</b> · ${esc(j.what.replace(/（.*?）/g, ""))}</span><span class="r n">NT$${int(j.twd)}</span></div>`).join(""); };
+  return J.map((j) => `<div class="li" style="padding:6px 0"><span class="l2"><b>${esc(j.who)}</b> · ${esc(j.what.replace(/（.*?）/g, ""))}</span><span class="r n">NT$${int(j.twd)}</span></div>`).join("") || '<div class="ks">這段時間沒有花費</div>'; };
 const bkTxt = () => { const b = pp.bk; if (b.run) return "正在備份"; return `${atTxt(b.t)} ${b.res === "ok" ? "成功" : b.res === "partial" ? "部分成功" : "失敗"}${b.nf ? ` · 少 ${b.nf} 個檔` : ""}`; };
 const hbOK = () => { const b = SENT.hbk || {}; return !!(b.found && b.enabled && b.status === "ok"); };
 const hbTxt = () => { const b = SENT.hbk || {}; if (!b.found) return "沒這支排程"; if (!b.enabled) return "排程停著"; if (b.status && b.status !== "ok") return `上次沒成功（${b.status}）`; return b.t ? `${atTxt(b.t)} 成功` : "還沒跑過"; };
@@ -2384,14 +2537,13 @@ const qwTxt = () => { const q = SENT.qws || {}; if (!q.found) return "沒這支�
 const LINK = { tb: "TB 直連", direct: "Tailscale", lan: "區網", usb: "USB" };
 const devSub = (d) => [LINK[d.link] || "", d.ms != null ? (d.ms < 10 ? d.ms.toFixed(1) : Math.round(d.ms)) + " ms" : ""].filter(Boolean).join(" · ");
 function hubHTML() {
-  const pos = { jnuc: [13, 18], jaipc: [13, 50], ppho: [13, 82], "macbook-air": [87, 18], iphone: [87, 50], nas: [87, 82] };
-  const sp = { jnuc: 1.1, jaipc: 1.6, "macbook-air": 3.2, iphone: 4.2, nas: 2.2, ppho: 5 };
-  let paths = "", nodes = "";
-  DEVS.forEach((d) => { const p = pos[d.id]; if (!p) return; const left = p[0] < 50, x0 = left ? 41 : 59, x1 = left ? p[0] + 7 : p[0] - 7, cx = (x0 + x1) / 2;
-    const path = `M${x0} 50 C${cx} 50, ${cx} ${p[1]}, ${x1} ${p[1]}`;
-    paths += `<path class="ln" d="${path}"/><path class="fl" d="${path}" style="--sp:${sp[d.id] || 3}s"/>`;
-    nodes += `<button type="button" class="nd" data-dev="${d.id}" style="left:${p[0]}%;top:${p[1]}%"><b>${d.on ? "" : '<span class="dot w"></span>'}${esc(d.name)}</b><span>${esc([d.role, devSub(d)].filter(Boolean).join(" · "))}</span></button>`; });
-  return `<div class="hub"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${paths}</svg><div class="nd me" style="left:50%;top:50%"><b>Nord</b><span>M5 Ultra · 這台</span></div>${nodes}</div>`;
+  const side = { jnuc: 0, jaipc: 0, ppho: 0, "macbook-air": 1, iphone: 1, nas: 1 }, sp = { jnuc: 1.1, jaipc: 1.6, "macbook-air": 3.2, iphone: 4.2, nas: 2.2, ppho: 5 }, S = [[], []];
+  DEVS.forEach((d) => { if (d.id in side) S[side[d.id]].push(d); });
+  DEVS.forEach((d) => { if (d.id in side) return; const L = S[S[0].length < S[1].length ? 0 : 1], i = L.findIndex((x) => x.st); L.splice(i < 0 ? L.length : i, 0, d); });
+  const n = Math.max(S[0].length, S[1].length), at = (L, i) => (L.length > 1 ? i / (L.length - 1) : .5);
+  const col = (L, r) => `<svg class="${r ? "r" : "l"}" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${L.map((d, i) => { const y = +(at(L, i) * 100).toFixed(2), p = `M${r ? 0 : 100} 50 C50 50, 50 ${y}, ${r ? 100 : 0} ${y}`;
+    return `<path class="ln" d="${p}"/>${d.on ? `<path class="fl" d="${p}" style="--sp:${sp[d.id] || 3}s"/>` : ""}`; }).join("")}</svg>${L.map((d, i) => `<button type="button" class="nd ${r ? "r" : "l"}" data-dev="${esc(d.id)}" style="--y:${+at(L, i).toFixed(4)}"><b>${d.on ? "" : '<span class="dot w"></span>'}<em>${esc(d.name)}</em></b><span>${esc([d.role, devSub(d)].filter(Boolean).join(" · "))}</span></button>`).join("")}`;
+  return `<div class="hub${n > 3 ? " t" : ""}"${n > 4 ? ` style="min-height:${n * 54 - 8}px"` : ""}>${col(S[0], 0)}<div class="nd me" style="left:50%;top:50%"><b>Nord</b><span>M5 Ultra · 這台</span></div>${col(S[1], 1)}</div>`;
 }
 function devGridHTML() {
   return `<div class="dme"><div><b>Nord</b><div><span>M5 Ultra · 這台 · 連著 ${DEVS.length} 台</span></div></div><span class="fl1"><i></i></span></div><div class="dgrid">${DEVS.map((d) => `<button type="button" class="dv" data-dev="${d.id}"><b>${d.on ? "" : '<span class="dot w"></span>'}${esc(d.name)}</b><span>${esc([d.role, d.ms != null ? (d.ms < 10 ? d.ms.toFixed(1) : Math.round(d.ms)) + " ms" : LINK[d.link] || ""].filter(Boolean).join(" · "))}</span></button>`).join("")}</div>`;
@@ -2450,7 +2602,7 @@ const OPS = [
     { id: "cag", t: "c", sd: 4, wd: true, body: () => `<div class="kt">各代理花費</div><div class="ks" id="cag-l" style="margin-top:2px">${esc(costSel().title)}</div><div class="kg list" id="cag">${costAgentsHTML()}</div>`, sheet: "cag" },
     { id: "cjob", t: "c", sd: 4, wd: true, body: () => `<div class="kt">最花錢的 Claude 工作</div><div class="kg" id="cjob" style="padding-top:4px">${costJobsHTML()}</div>`, sheet: "cjob" },
     { id: "unit", t: "c", sd: 4, body: () => { const u = CO.unit; return `<div class="kt">Claude 每百萬 tokens</div><div class="kv n"><span class="u" style="margin:0 3px 0 0">NT$</span>${u[0].per_m}</div>${((u.find((x) => x.k === "local") || {}).how || "").match(/NT\$[\d,]+/) ? `<div class="kg"><div class="ks">近 7 天本機省 <b class="n" style="color:var(--t1);font-weight:500">${u.find((x) => x.k === "local").how.match(/NT\$[\d,]+/)[0]}</b></div></div>` : ""}`; }, sheet: "unit" },
-    { id: "mu", t: "c", sd: 4, body: () => { const L = CO.mu.map((m) => [m.m, m.s, m.day[m.day.length - 1]]).filter((x) => x[2][0] > 0).sort((a, b) => b[2][0] - a[2][0]).slice(0, 3); return `<div class="kt">各模型花費 · 今天</div><div class="kg" style="padding-top:6px">${L.map((x, i) => `<div class="hb${i ? "" : " top"}" style="grid-template-columns:minmax(0,96px) minmax(0,1fr) auto"><span>${esc(mn(x[0]))}</span><i style="width:${Math.max(3, (x[2][0] / L[0][2][0]) * 100)}%"></i><span class="v">NT$${int(x[2][0])}</span></div>`).join("")}</div>`; }, sheet: "mu" },
+    { id: "mu", t: "c", sd: 4, body: () => { const L = CO.mu.map((m) => [m.m, m.s, m.day[m.day.length - 1]]).filter((x) => x[2][0] > 0).sort((a, b) => b[2][0] - a[2][0]).slice(0, 3); return `<div class="kt">各模型花費 · 今天</div><div class="kg" style="padding-top:6px">${L.map((x, i) => `<div class="hb${i ? "" : " top"}" style="grid-template-columns:minmax(0,96px) minmax(0,1fr) auto"><span>${esc(mn(x[0]))}</span><i style="width:${Math.max(3, (x[2][0] / L[0][2][0]) * 100)}%"></i><span class="v">NT$${int(x[2][0])}</span></div>`).join("") || '<div class="ks">這段時間沒有花費</div>'}</div>`; }, sheet: "mu" },
   ] },
   { id: "hw", name: "硬體", sub: "Nord 和連著的機器", ic: IC.hw, hint: () => `記憶體剩 ${Math.round(S.free)}G`, cards: [
     { id: "dev", t: "p", sd: 12, body: () => `<div class="ph"><h3>裝置</h3>${Q("連線上流動的點表示這條連線通著。點一台看它的細節。")}<span class="m">${DEVS.filter((d) => d.on).length} 台在線</span></div>${DESK.matches ? hubHTML() : devGridHTML()}`, sheet: "dev" },
@@ -2470,7 +2622,7 @@ const OPS = [
     { id: "db", t: "c", sd: 4, body: () => `<div class="kt">OpenRouter 接單</div><div class="kv n"><span data-live="db5c">${S.db5}</span><span class="u">單／近 5 分</span></div><div class="chipsl">${E.darkbloom.models.map((m) => `<span class="mchip"><i class="st${m.state === "running" ? " run" : ""}"></i>${esc(m.name)} · ${m.state === "running" ? "接單中" : "待命"}</span>`).join("")}</div>`, sheet: "db" },
     { id: "omlx", t: "c", sd: 4, body: () => `<div class="kt">oMLX 本機模型</div><div class="kv n">${E.omlx.loaded_n}<span class="u">顆載入 · ${Math.round(E.omlx.mem)}G</span></div><div class="ks">${Math.round(E.omlx.last.tps)} tok/s</div><div class="chipsl">${E.omlx.req.map((r) => `<span class="mchip">${esc(mn(r.name))} · ${r.n} 次</span>`).join("")}</div>`, sheet: "omlx" },
     { id: "jpa", t: "c", sd: 4, wd: true, body: () => `<div class="kt">JAIPC 模型服務</div><div class="kv n" style="font-size:22px">${esc(mn(jp.llm.model))}</div><div class="ks">${jp.llm.kind === "basalt" ? "Basalt · " : jp.llm.kind === "router" ? "llama.cpp · " : ""}${jp.llm.ok === false ? "沒回應" : jp.llm.loaded ? "已載入" : "用到才載入"} · 上下文 ${Math.round(jp.llm.ctx / 1024)}K${(jp.llm.models || []).length > 1 ? ` · 可切 ${jp.llm.models.length} 顆` : ""}</div>`, sheet: "jpa" },
-    { id: "svc", t: "l", sd: 12, body: () => `<div class="lh"><h3>常駐服務</h3><span>${B.services.filter((s) => s.ok).length}/${B.services.length} 在跑 · Jev ${E.jev.mode === "local_then_cloud" ? "本機優先、雲端備援" : esc(E.jev.mode)}</span></div><div class="cols2">${B.services.map((s) => `<div class="li">${s.ok ? "" : '<span class="dot w"></span>'}<b>${esc(s.name)}</b><span class="r">${esc(s.g)}</span></div>`).join("")}</div>`, sheet: "svc" },
+    { id: "svc", t: "l", sd: 12, body: () => `<div class="lh"><h3>常駐服務</h3><span>${B.services.filter((s) => s.ok).length}/${B.services.length} 在跑 · Jev ${E.jev.mode === "local_then_cloud" ? "本機優先、雲端備援" : esc(E.jev.mode)}</span></div><div class="cols2" style="--n:${Math.ceil(B.services.length / 2)}">${B.services.map((s, i) => `<div class="li${i === Math.ceil(B.services.length / 2) ? " c2" : ""}">${s.ok ? "" : '<span class="dot w"></span>'}<b>${esc(s.name)}</b><span class="r">${esc(s.g)}</span></div>`).join("")}</div>`, sheet: "svc" },
     { id: "qws", t: "c", sd: 4, body: () => { const q = SENT.qws || {}; const t = q.degraded ? "額度用完，已通知 Press" : q.probe ? `每 15 分 · ${hm(q.probe)} 查過` : q.found ? "每 15 分看一次" : "沒這支排程"; return `<div class="kt">Ollama 額度</div><div class="kv n" style="font-size:20px">${q.degraded ? "用完" : q.found ? "正常" : "—"}</div><div class="ks${qwOK() ? "" : " w"}">${t}</div><div class="kg"><div class="ks n">下次 ${q.next ? dayHm(q.next) : "—"}</div></div>`; }, sheet: "qws" },
     { id: "kys", t: "c", sd: 4, body: () => { const k = SENT.keys || {}; const ok = k.found && k.enabled && (k.status === "ok" || !k.status); return `<div class="kt">金鑰檢查</div><div class="kv n" style="font-size:20px">${k.found ? (ok ? "正常" : "要注意") : "—"}</div><div class="ks${ok ? "" : " w"}">每天 09:00 檢查三把</div><div class="kg"><div class="ks n">下次 ${k.next ? dayHm(k.next) : "—"}</div></div>`; }, sheet: "kys" },
   ] },
@@ -3655,6 +3807,122 @@ const CENTERS = { ops: OPS, dx: DX };
 let CUR = "ops", SEC = { ops: "ov", dx: "x0" };
 const MRO = new ResizeObserver((es) => es.forEach((e) => { const k = e.target; k.style.setProperty("--rows", Math.ceil((k.offsetHeight + 24) / 2)); if (k.id === "k-flowc") drawFlow(); }));
 function mason(root) { $$(".k", root).forEach((k) => { k.style.setProperty("--rows", Math.ceil((k.offsetHeight + 24) / 2)); MRO.observe(k); }); }
+const PK = (() => {
+  const NUM = { 3: .5, 4: 0, 6: 1, 8: 3, 12: 6 }, BAR = { 3: .6, 4: 0, 6: .4, 8: 1.2, 12: 3 };
+  const CFG = {
+    now: { w: { 4: 2, 6: .8, 8: 0, 12: .8 }, m: 290, g: 40 }, stk: { w: { 4: 0, 6: .5, 8: 1.5, 12: 3 }, m: 250, g: 70 },
+    done: { w: { 6: 1, 8: .3, 12: 0 }, m: 320, g: 110 }, day: { w: { 6: 2, 8: .8, 12: 0 }, m: 320, g: 130 },
+    flowc: { w: { 6: 1.5, 8: 0, 12: .6 }, m: 320, g: 60 }, tok: { w: { 6: .8, 8: .4, 12: 0 }, m: 290, g: 40, T: 60 },
+    cday: { w: { 6: .8, 8: 0, 12: .8 }, m: 320, g: 150 }, dev: { w: { 6: .6, 8: .8, 12: 0 }, m: 320, g: 110 }, svc: { w: { 6: .6, 8: 0, 12: .2 }, m: 290, g: 50, T: 60 },
+    cpu: { w: { ...NUM, 3: 0, 4: .2, 6: .6 }, g: 70 }, gpu: { w: { ...NUM, 3: 0, 4: .2, 6: .6 }, g: 70 }, mem: { w: { ...NUM, 3: 0, 4: .2, 6: .6 }, g: 50 }, disk: { w: { ...NUM, 3: 0, 4: .2, 6: .6 }, g: 50 },
+    act: { w: BAR, g: 110 }, mu: { w: BAR, g: 60 }, procs: { w: BAR, g: 60 }, cag: { w: BAR, g: 60 }, cjob: { w: BAR, g: 60 }, jnuc: { w: { ...NUM, 6: .6 }, m: 262, g: 70 }, jaipc: { w: { ...NUM, 6: .6 }, m: 262, g: 70 }, docker: { w: { ...NUM, 6: .5 }, g: 60 }, nas: { w: NUM, g: 140 }, cron: { w: NUM, g: 140 },
+  };
+  const size = (W) => { const d = DESK.matches, t = !d && innerWidth >= 720, gap = d ? 24 : t ? 16 : 14, cols = d || t ? 12 : 2, cw = (W - gap * (cols - 1)) / cols;
+    return { W, gap, cols, t, st: d ? 56 : t ? 48 : 45, min3: d ? 215 : 200, sp: cols === 2 ? [1, 2] : [3, 4, 6, 8, 12], px: (s) => s * cw + (s - 1) * gap }; };
+  const ROW = { 12: [[12], [6, 6], [4, 8], [8, 4], [4, 4, 4], [3, 3, 6], [6, 3, 3], [3, 3, 3, 3]], 2: [[2], [1, 1]] }, PART = [[1, 1], [2, 1], [1, 2], [2, 2], [1, 1, 1], [2, 1, 1], [1, 2, 1], [1, 1, 2]];
+  const TIER = [4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 24, 28, 32], STACK = [8, 9, 10, 11, 12, 13, 14, 16, 18, 20, 24, 28, 32], up = (L, u) => L.find((x) => x >= u) || u;
+  const own = (k) => (DESK.matches ? ARR.sd[k.id] : ARR.wd[k.id] == null ? 0 : ARR.wd[k.id] ? 2 : 1) || 0;
+  function card(el, Z) {
+    const k = cardDef(el.dataset.k), f = CFG[k.id] || { w: NUM, g: 30 }, me = own(k); let w;
+    if (Z.cols === 2) w = k.t !== "c" || me === 2 || (k.wd && !me) ? { 2: 0 } : { 1: 0, 2: me ? 5 : f.w === BAR ? .8 : 1.2 };
+    else { w = { ...f.w }; if (Z.t && k.t === "c") w = { 4: w[3], 6: w[4], 8: w[6], 12: w[8] };
+      if (me && Z.t) Object.keys(w).forEach((s) => (w[s] = (me === 2) === (s > 7) ? w[s] * .1 : w[s] + 8)); else if (me) { if (w[me] == null) w[me] = 0; Object.keys(w).forEach((s) => (w[s] = +s === me ? 0 : w[s] + 8)); } }
+    return { el, id: k.id, w, m: Z.cols === 2 ? 0 : k.id === "dev" && DESK.matches ? 690 : f.m || Z.min3, g: f.g, T: Z.cols === 2 ? null : f.T, nat: {}, q: {} };
+  }
+  const kn = (px, v) => (v ? "t" : "") + px.toFixed(1), dress = (el, px, v) => { const c = el.classList; c.toggle("wide", px >= 620); c.toggle("xw", px >= 900); c.toggle("md", px >= 330); c.toggle("wd", px >= 215); c.toggle("tall", !!v); };
+  const zoom = (el, k) => { el.classList.toggle("lng", k < .6); if (k < 1) el.style.setProperty("--k", k.toFixed(3)); else el.style.removeProperty("--k"); };
+  const over = (el) => { const r = $(".krow, .kv, .duo.t3", el); let k = 1; for (let i = 0; r && i < 5 && k > .55 && r.scrollWidth > r.clientWidth + .5; i++) zoom(el, (k = Math.max(.55, k * Math.min(.97, (r.clientWidth - 4) / r.scrollWidth)))); if (k < 1) zoom(el, 1); return k; };
+  const clip = (el) => el.classList.contains("c") && $$(".ks, .mchip, .hb > span", el).some((x) => x.scrollWidth > x.clientWidth + 1 || x.scrollHeight > x.clientHeight + 4);
+  function flowMore(el) {
+    const f = $(".flow", el), fa = $(".fa", el), fm = $(".fm", el); if (!f || !fm) return 0;
+    const rows = fa.children.length * parseFloat(getComputedStyle(fa.firstElementChild || fa).minHeight || 38), b = [...fm.children].reduce((t, n) => { const m = $(".fp-ms", n); return t + n.offsetHeight + (m ? (n.classList.contains("open") ? m.firstElementChild.scrollHeight : 0) - m.offsetHeight : 0); }, 10 * (fm.children.length - 1) + 8);
+    return Math.max(rows, b) - f.offsetHeight;
+  }
+  function measure(J) {
+    const C = J.flatMap((j) => j.L), M = new Set(), G = new Set();
+    J.forEach(({ g, L, Z }) => L.forEach((c) => { if (!c.el._nat) { c.el._nat = {}; c.el._k = {}; } c.g0 = g;
+      c.all = [0, 1].filter((v) => !v || c.T != null).map((v) => Z.sp.filter((s) => c.w[s] != null && Z.px(s) >= c.m - .5).map((s) => ({ s, v, px: Z.px(s), key: kn(Z.px(s), v) }))).filter((S) => S.length); }));
+    const next = (c) => { const n = c.el._nat, k = c.el._k; for (const S of c.all) { const a = S[0].key, b = S[S.length - 1].key; if (!(a in n)) return S[0]; if (!(b in n)) return S[S.length - 1];
+      const same = n[a] === n[b] && k[a] === 1 && !k["!" + a]; for (const x of S) if (!(x.key in n)) { if (!same) return x; n[x.key] = n[a]; k[x.key] = 1; } } return null; };
+    for (let R; (R = C.map((c) => [c, next(c)]).filter((x) => x[1])).length; ) {
+      if (!G.size) { R.forEach(([c]) => G.add(c.g0)); const h = [...G].map((g) => (g._pk ? g.offsetHeight : 3000)); [...G].forEach((g, i) => { g.style.height = h[i] + "px"; g.style.contain = "size layout"; }); }
+      R.forEach(([c, x]) => { M.add(c.el); c.el.style.width = x.px + "px"; c.el.classList.add("mz"); dress(c.el, x.px, x.v); zoom(c.el, 1); });
+      R.forEach(([c, x]) => { const k = c.el._k, h = $(".ph, .kt, .lh", c.el); c.el._nat[x.key] = c.el.offsetHeight + (c.id === "flowc" ? flowMore(c.el) : 0); k[x.key] = over(c.el);
+        if (h && h.scrollWidth > h.clientWidth + 3) k["!" + x.key] = 20; else if (clip(c.el)) k["!" + x.key] = 3; });
+    }
+    M.forEach((el) => { el.classList.remove("mz"); el.style.width = ""; }); G.forEach((g) => (g.style.height = g.style.contain = ""));
+    C.forEach((c) => c.all.forEach((S) => S.forEach(({ s, v, key }) => { c.nat[(v ? "t" : "") + s] = c.el._nat[key]; c.w[s] += c.el._k["!" + key] || (c.el._k[key] < .85 ? 1.5 : 0); })));
+  }
+  function plan(L, Z, old) {
+    const H = (u) => u * Z.st - Z.gap;
+    const fit = (c, s, u) => { const id = s + "." + u; if (c.q[id] !== undefined) return c.q[id]; let r = null; [["", c.g], ["t", c.T]].forEach(([v, g]) => { const n = c.nat[v + s]; if (n == null || n > H(u) + .5) return; const b = Math.max(0, H(u) - n - g) / Z.st, q = .9 * b + .4 * b * b; if (!r || q < r.q) r = { q, v: !!v }; }); return (c.q[id] = r); };
+    const low = (c, s) => { const a = [c.nat[s], c.nat["t" + s]].filter((x) => x != null); return a.length ? Math.max(4, Math.ceil((Math.min(...a) + Z.gap - .5) / Z.st)) : 99; };
+    const row = (cs, sp) => { let u = 0, c = .15, x = 1; cs.forEach((k, i) => (u = Math.max(u, low(k, sp[i])))); if (u > 90) return null; u = up(TIER, u); const P = [];
+      for (let i = 0; i < cs.length; i++) { const e = fit(cs[i], sp[i], u); if (!e) return null; c += e.q + cs[i].w[sp[i]]; P.push([cs[i], 0, u, x, sp[i], e.v]); x += sp[i]; }
+      return { c: c + .04 * u + (sp.length === 3 && sp[0] !== sp[2] ? .8 : 0), u, P }; };
+    const stack = (cs, t, pt, st, left) => { const T = cs[t], O = cs.filter((_, i) => i !== t), cw = Z.cols - st, lt = low(T, st); if (lt > 90) return null; let i = 0;
+      const R = pt.map((n) => { const r = O.slice(i, (i += n)), s = cw / n; return { r, s, u: Math.max(...r.map((k) => low(k, s))) }; }); if (R.some((r) => r.u > 90)) return null;
+      let sum = R.reduce((a, r) => a + r.u, 0); const u = up(STACK, Math.max(lt, sum)), qq = (r, n) => r.r.reduce((a, k) => a + fit(k, r.s, n).q, 0);
+      while (sum < u) { let b = null; R.forEach((r) => { const d = qq(r, r.u + 1) - qq(r, r.u) + r.u * .001; if (!b || d < b[0]) b = [d, r]; }); b[1].u++; sum++; }
+      const e = fit(T, st, u); if (!e) return null; const P = [[T, 0, u, left ? 1 : cw + 1, st, e.v]]; let c = .2 + e.q + T.w[st] + .04 * u + (u === 9 || u === 11 || u === 13 ? .3 : 0) + (pt.length > 2 ? .3 : 0) + (left ? (t ? .4 : 0) : (t ? 0 : .4)), y = 0;
+      R.forEach((r) => { r.r.forEach((k, j) => { const f = fit(k, r.s, r.u); c += f.q + k.w[r.s]; P.push([k, y, r.u, (left ? st : 0) + 1 + j * r.s, r.s, f.v]); }); y += r.u; });
+      return { c, u, P }; };
+    const make = (i, d) => (i + d.k > L.length ? null : d.sp ? row(L.slice(i, i + d.k), d.sp) : stack(L.slice(i, i + d.k), d.t, d.pt, d.st, d.left));
+    const D = ROW[Z.cols].map((sp) => ({ k: sp.length, sp }));
+    if (Z.cols > 2) PART.forEach((pt) => { const k = pt.reduce((a, b) => a + b, 1); for (let t = 0; t < k; t++) [4, 6, 8].forEach((st) => [true, false].forEach((left) => D.push({ k, t, pt, st, left }))); });
+    const best = Array(L.length + 1); best[L.length] = { c: 0 };
+    for (let i = L.length - 1; i >= 0; i--) D.forEach((d) => { if (!best[i + d.k]) return; const b = make(i, d); if (!b) return; const c = b.c + best[i + d.k].c; if (!best[i] || c < best[i].c - 1e-6) best[i] = { c, b, d }; });
+    if (!best[0]) return null;
+    if (old && old.reduce((a, d) => a + d.k, 0) === L.length) { let i = 0, c = 0; const bs = []; for (const d of old) { const b = make(i, d); if (!b) { c = 1e9; break; } c += b.c; bs.push(b); i += d.k; } if (c < best[0].c + .6) return { bs, ds: old }; }
+    const bs = [], ds = []; for (let i = 0; i < L.length; ) { const x = best[i]; bs.push(x.b); ds.push(x.d); i += x.d.k; }
+    return { bs, ds };
+  }
+  const prep = (g) => { const Z = size(g.clientWidth), seg = [[]]; [...g.children].forEach((el) => { if (el.dataset.k === "hero" || el.dataset.k === "kg") seg.push(el, []); else seg[seg.length - 1].push(card(el, Z)); }); return { g, Z, seg, L: seg.filter(Array.isArray).flat() }; };
+  function solve({ g, Z, seg }) {
+    const ids = [...g.children].map((e) => e.dataset.k).join() + Z.cols, was = g._pk && g._pk.ids === ids ? g._pk.ds : [], ds = [], tpl = [], put = []; let r = 1;
+    seg.forEach((s, i) => { if (!Array.isArray(s)) { tpl.push("auto"); put.push([s, r, 1, 1, Z.cols, null]); r++; return; } if (!s.length) return;
+      const p = plan(s, Z, was[i]); if (!p) throw new Error("排不下 " + ids); ds[i] = p.ds; p.bs.forEach((b) => { tpl.push(`repeat(${b.u}, ${Z.st - Z.gap}px)`); b.P.forEach(([c, y, u, x, sp, v]) => put.push([c.el, r + y, u, x, sp, v])); r += b.u; }); });
+    return { ids, ds, tpl: tpl.join(" "), put, sig: tpl.join(" ") + "|" + put.map(([e, ...a]) => e.dataset.k + a.join(".")).join() + "|" + Z.W };
+  }
+  const wear = (Z, R) => R.put.forEach(([el, , , , s, v]) => { if (v === null) return; const px = Z.px(s); dress(el, px, v); zoom(el, (el._k && el._k[kn(px, v)]) || 1); });
+  function apply(g, Z, R) {
+    g.style.gridTemplateRows = R.tpl; wear(Z, R);
+    R.put.forEach(([el, y, u, x, s]) => { el.style.gridArea = `${y} / ${x} / span ${u} / span ${s}`; el._s = s; const b = $(".arr-w", el); if (b) b.textContent = wLab(cardDef(el.dataset.k)); });
+    g._pk = R; g.classList.add("pk");
+  }
+  const grids = () => $$("#v-ops .grid").filter((g) => g.offsetWidth);
+  const shape = (el) => el.childElementCount + "|" + el.getElementsByTagName("*").length + "|" + el.textContent.replace(/\d/g, "0");
+  const veil = (on) => $$("#v-ops .grid").forEach((g) => { if (on && g._pk) return; g.style.contentVisibility = on ? "hidden" : ""; g.style.height = on ? "3000px" : ""; });
+  const fail = (e) => { console.warn("排版", e); veil(false); $$("#v-ops .grid").forEach((g) => { g.classList.remove("pk"); g.style.gridTemplateRows = g.style.height = g.style.contain = ""; $$(".k", g).forEach((k) => { k.style.gridArea = k.style.width = ""; k.classList.remove("wide", "xw", "md", "tall", "mz", "lng"); zoom(k, 1); }); }); mason($("#v-ops")); };
+  let W0 = 0, A0 = null, F0 = false; const font = () => !document.fonts || document.fonts.check('500 16px "Inter"');
+  function run(fresh) {
+    const arr = document.body.classList.contains("arr"); if (arr !== A0 || innerWidth !== W0) fresh = true; A0 = arr; W0 = innerWidth; if (fresh) F0 = font();
+    try {
+      veil(true);
+      const G = grids(); G.forEach((g) => { g.classList.add("pk"); $$(".k", g).forEach((k) => { const h = shape(k); if (fresh || k._shape !== h) { k._nat = null; k._shape = h; } }); });
+      const J = G.map(prep); veil(false); measure(J);
+      J.forEach((j) => { const R = solve(j); if (!j.g._pk || j.g._pk.sig !== R.sig) apply(j.g, j.Z, R); else wear(j.Z, R); });
+    } catch (e) { fail(e); }
+    drawFlow();
+  }
+  function check() {
+    if (PTR || dragS) return;
+    try {
+      const G = grids().filter((g) => { const D = g._pk ? $$(".k", g).filter((k) => k.dataset.k !== "hero" && k.dataset.k !== "kg" && k._shape !== shape(k)) : []; D.forEach((k) => { k._shape = shape(k); k._nat = null; }); return D.length; });
+      if (!G.length) return;
+      const J = G.map(prep); measure(J); const X = J.map((j) => [j, solve(j)]).filter(([j, R]) => j.g._pk.sig !== R.sig || wear(j.Z, R));
+      if (X.length) glide($("#v-ops"), !RM.matches && !document.hidden && CUR === "ops", () => true, () => X.forEach(([j, R]) => apply(j.g, j.Z, R)));
+    } catch (e) { fail(e); }
+  }
+  return { run, check, size: () => { if (CUR === "ops" && (innerWidth !== W0 || F0 !== font())) run(true); } };
+})();
+function glide(root, go, keep, work) {
+  const els = $$(".k", root), R0 = go ? new Map(els.map((e) => [e, e.getBoundingClientRect()])) : null, hold = go && scrollY > 260 ? els.find((e) => R0.get(e).bottom > 90 && keep(e)) : null, y0 = hold ? R0.get(hold).top : 0;
+  work();
+  if (hold) { const st = document.documentElement.style; st.overflowAnchor = "none"; scrollBy(0, hold.getBoundingClientRect().top - y0); setTimeout(() => (st.overflowAnchor = ""), 400); }
+  if (go) els.forEach((el) => { const a = R0.get(el), b = el.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top; if (Math.abs(dx) + Math.abs(dy) < 2 || b.bottom < -80 || b.top > innerHeight + 80) return;
+    const far = Math.abs(dy) > 420; el.animate([far ? { opacity: 0, transform: `translateY(${dy > 0 ? 54 : -54}px)` } : { transform: `translate(${dx}px, ${dy}px)` }, { opacity: 1, transform: "none" }], { duration: far ? 700 : 620, easing: MO_E }); });
+}
 const hintOf = (s) => { try { return s.hint(); } catch (e) { return ""; } };
 const safe = (k) => { try { return k.body(); } catch (e) { console.warn("卡片", k.id, e); return `<div class="kt" data-err="${esc(String((e && e.message) || e))}">資料暫缺</div><div class="ks">下一輪更新會再試</div>`; } };
 const ARRK = "nc-arr-v1";
@@ -3665,7 +3933,7 @@ const cardsOf = (s) => { const o = ARR.order[s.id]; if (!o) return s.cards; cons
 const sdOf = (k) => ARR.sd[k.id] || k.sd || 4;
 const wdOf = (k) => (ARR.wd[k.id] == null ? !!k.wd : ARR.wd[k.id]);
 const SDLAB = { 3: "1/4", 4: "1/3", 6: "1/2", 8: "2/3", 12: "整排" };
-const wLab = (k) => (DESK.matches ? SDLAB[sdOf(k)] || sdOf(k) + "/12" : wdOf(k) ? "整排" : "半排");
+const wLab = (k) => { const e = document.getElementById("k-" + k.id), s = (e && e._s) || 0; return s > 2 ? SDLAB[s] : s ? (s === 2 ? "整排" : "半排") : DESK.matches ? SDLAB[sdOf(k)] || sdOf(k) + "/12" : wdOf(k) ? "整排" : "半排"; };
 const arrBtns = (k) => `<button type="button" class="arr-h" aria-label="拖拉或用方向鍵換位置：${esc(k.id)}">⠿</button>${DESK.matches || k.t === "c" ? `<button type="button" class="arr-w" aria-label="換寬度">${wLab(k)}</button>` : ""}`;
 const cardDef = (id) => [...OPS, ...DX].flatMap((s) => s.cards).find((x) => x.id === id);
 function buildView(c, quiet) {
@@ -3679,7 +3947,7 @@ function buildView(c, quiet) {
   if (c === "ops") { KG.mount(); SPO.mount(); lvMount(root); }
   mountPulses();
   if (!quiet) countUp(root);
-  mason(root); requestAnimationFrame(drawFlow);
+  if (c !== "ops") mason(root); requestAnimationFrame(drawFlow);
   if (c === "ops") { UPK = ""; if (!DKP) DKP = DK; deskUp(true); }
 }
 let pigsDone = false; const PIGEL = new Map();
@@ -3742,7 +4010,7 @@ function setCenter(c, instant) {
   const dir = c === "dx" ? 1 : -1, from = $(CUR === "ops" ? "#v-ops" : "#v-dx"), to = $(c === "ops" ? "#v-ops" : "#v-dx");
   const prev = CUR; CUR = c; document.body.dataset.c = c; closeMenu(); placePills();
   if (!to.innerHTML) buildView(c, true);
-  const swap = () => { from.hidden = true; from.classList.remove("vout-l", "vout-r"); to.hidden = false; scrollTo(0, 0); to.classList.remove("vin-l", "vin-r"); if (!instant && !RM.matches) { void to.offsetWidth; to.classList.add(dir > 0 ? "vin-r" : "vin-l"); } buildNav(); spy(); if (!instant && !RM.matches) { document.body.classList.add("enter"); clearTimeout(setCenter.t); setCenter.t = setTimeout(() => document.body.classList.remove("enter"), 1500); } if (c === "dx") requestAnimationFrame(() => Pigs.size()); else SPO.kick(); };
+  const swap = () => { from.hidden = true; from.classList.remove("vout-l", "vout-r"); to.hidden = false; scrollTo(0, 0); to.classList.remove("vin-l", "vin-r"); if (!instant && !RM.matches) { void to.offsetWidth; to.classList.add(dir > 0 ? "vin-r" : "vin-l"); } buildNav(); spy(); if (!instant && !RM.matches) { document.body.classList.add("enter"); clearTimeout(setCenter.t); setCenter.t = setTimeout(() => document.body.classList.remove("enter"), 1500); } if (c === "dx") requestAnimationFrame(() => Pigs.size()); else { PK.size(); SPO.kick(); } };
   if (instant || RM.matches || prev === c) swap(); else { from.classList.add(dir > 0 ? "vout-l" : "vout-r"); setTimeout(swap, 150); }
 }
 let lastFocus = null, sheetKey = null, sheetArg;
@@ -3775,14 +4043,16 @@ $("#rnav").addEventListener("click", (e) => { const a = e.target.closest("a"); i
 $$(".cen button, .cenv button").forEach((b) => b.addEventListener("click", () => setCenter(b.dataset.c)));
 function setArr(on) {
   closeMenu(); hideQ(); if (document.body.classList.contains("sh-open")) closeSheet();
-  document.body.classList.toggle("arr", on); deskUp(on);
+  document.body.classList.toggle("arr", on); UPK = ""; deskUp(on);
   if (!on) toast("排列已存好");
 }
-function arrSave(grid) { const sec = grid.closest(".sec").dataset.sec; ARR.order[sec] = $$(".k", grid).map((x) => x.dataset.k); saveArr(); requestAnimationFrame(drawFlow); }
+function arrSave(grid) { const sec = grid.closest(".sec").dataset.sec; ARR.order[sec] = $$(".k", grid).map((x) => x.dataset.k); saveArr(); if (grid.closest("#v-ops")) PK.run(); requestAnimationFrame(drawFlow); }
 function arrWidth(el) {
   const k = cardDef(el.dataset.k); if (!k) return;
-  if (DESK.matches) { const L = [3, 4, 6, 8, 12], cur = sdOf(k), nx = L.find((x) => x > cur) || L[0]; ARR.sd[k.id] = nx; el.style.setProperty("--sd", nx); }
-  else { const v = !wdOf(k); ARR.wd[k.id] = v; el.classList.toggle("wd", v); }
+  const ops = !!el.closest("#v-ops"), was = el._s, o = { sd: { ...ARR.sd }, wd: { ...ARR.wd } };
+  if (DESK.matches) { const L = [3, 4, 6, 8, 12]; let cur = (ops && was) || sdOf(k); for (let i = 0; i < L.length; i++) { cur = L.find((x) => x > cur) || L[0]; ARR.sd[k.id] = cur; if (!ops) { el.style.setProperty("--sd", cur); break; } PK.run(); if (el._s !== was) break; } }
+  else { const v = ops && was ? was < (innerWidth < 720 ? 2 : 8) : !wdOf(k); ARR.wd[k.id] = v; if (ops) PK.run(); else el.classList.toggle("wd", v); }
+  if (ops && el._s === was) { Object.assign(ARR, o); PK.run(); toast("這個位置只放得下這個寬度"); }
   saveArr(); $(".arr-w", el).textContent = wLab(k); requestAnimationFrame(() => { drawFlow(); if (k.id === "pigs") Pigs.size(); });
 }
 let dragS = null;
@@ -3796,7 +4066,7 @@ function dragTo(x, y) {
   const { k, ox, oy, grid } = dragS;
   k.style.pointerEvents = "none"; const under = document.elementFromPoint(x, y); k.style.pointerEvents = "";
   const t = under && under.closest(".k");
-  if (t && t !== k && t.parentElement === grid && t !== dragS.last) { const kids = [...grid.children], ki = kids.indexOf(k), ti = kids.indexOf(t); grid.insertBefore(k, ti > ki ? t.nextSibling : t); dragS.last = t; }
+  if (t && t !== k && t.parentElement === grid && t !== dragS.last && !(dragS.at && Math.hypot(x - dragS.at[0], y - dragS.at[1]) < 26)) { const kids = [...grid.children], ki = kids.indexOf(k), ti = kids.indexOf(t); grid.insertBefore(k, ti > ki ? t.nextSibling : t); dragS.last = t; dragS.at = [x, y]; if (grid.closest("#v-ops")) PK.run(); }
   else if (!t || t === k) dragS.last = null;
   k.style.transform = "none"; const r = k.getBoundingClientRect();
   k.style.transform = `translate(${(x - ox - r.left).toFixed(1)}px, ${(y - oy - r.top).toFixed(1)}px)`;
@@ -3877,8 +4147,8 @@ function redrawCost(rebuildBars) {
   tween($("#csel-v"), costTotal(d), (v) => int(v), 600);
   $("#cag-l").textContent = d.title; $("#cag").innerHTML = costAgentsHTML(); $("#cjob").innerHTML = costJobsHTML();
   if (!RM.matches) [$("#cag"), $("#cjob")].forEach((el) => el.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 360, delay: 60, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" }));
+  PK.check();
 }
-const UPW = new Set(["done", "day", "flowc", "tok", "cday", "dev", "svc"]), UPG = [["cpu", "gpu", "mem", "disk"], ["db", "omlx", "jpa"], ["cjob", "unit", "mu"]];
 let UPK = "", DKP = null, PTR = false;
 ["pointerdown", "pointerup", "pointercancel"].forEach((t) => document.addEventListener(t, () => { PTR = t === "pointerdown"; }, true));
 const upWant = () => (!spOn() || document.body.classList.contains("arr") ? [] : (DK.up || []).filter((u) => u.id !== "hero" && u.id !== "kg" && OPS.some((s) => s.cards.some((k) => k.id === u.id))).slice(0, 5));
@@ -3897,26 +4167,14 @@ function deskUp(quiet) {
   if (key !== UPK && !quiet && (PTR || dragS || document.body.classList.contains("sh-open") || document.body.classList.contains("menu-open"))) return;
   $$(".k", root).forEach((el) => { const u = L.find((x) => x.id === el.dataset.k) || null; el._up = u; upTag(el); });
   if (key === UPK) return; UPK = key;
-  const go = !quiet && !RM.matches && !document.hidden && CUR === "ops", els = $$(".k", root), R0 = go ? new Map(els.map((e) => [e, e.getBoundingClientRect()])) : null;
-  const hold = go && scrollY > 260 ? els.find((e) => R0.get(e).bottom > 90 && !ids.includes(e.dataset.k) && !e._was) : null, y0 = hold ? R0.get(hold).top : 0;
-  const sm = ids.filter((x) => !UPW.has(x) && x !== "now" && x !== "stk"), gap = DESK.matches && sm.length % 3 === 2, fill = gap && !ids.includes("stk") && cardsOf(OPS[0]).some((k) => k.id === "stk");
-  const mid = !fill ? ids.filter((x) => !UPW.has(x)) : ids.includes("now") ? ["now", "stk", ...sm] : [...sm, "stk"];
-  OPS.forEach((s) => {
-    const rest = cardsOf(s).map((k) => k.id).filter((id) => !ids.includes(id) && !(fill && id === "stk")), want = s.id === "ov" ? ["hero", ...ids.filter((x) => UPW.has(x)), ...mid, ...rest.filter((x) => x !== "hero")] : rest, g = $(`#s-${s.id} .grid`, root);
-    want.forEach((id, i) => { const el = by(id); if (el && g.children[i] !== el) g.insertBefore(el, g.children[i] || null); });
-    if (s.id !== "ov") { const sec = $(`#s-${s.id}`, root); sec.hidden = !rest.length; }
+  glide(root, !quiet && !RM.matches && !document.hidden && CUR === "ops", (e) => !ids.includes(e.dataset.k), () => {
+    OPS.forEach((s) => {
+      const rest = cardsOf(s).map((k) => k.id).filter((id) => !ids.includes(id)), want = s.id === "ov" ? ["hero", ...ids, ...rest.filter((x) => x !== "hero")] : rest, g = $(`#s-${s.id} .grid`, root);
+      want.forEach((id, i) => { const el = by(id); if (el && g.children[i] !== el) g.insertBefore(el, g.children[i] || null); });
+      if (s.id !== "ov") { const sec = $(`#s-${s.id}`, root); sec.hidden = !rest.length; }
+    });
+    PK.run();
   });
-  const sd = {};
-  sm.forEach((x, i) => (sd[x] = gap && !fill && !ids.includes("stk") && i > sm.length - 3 ? 6 : 4)); ids.filter((x) => UPW.has(x)).forEach((x) => (sd[x] = 12));
-  if (sm.length === 1) sd.now = sd.stk = 4; else if (gap) { sd.stk = 4; sd.now = 8; }
-  UPG.forEach((g) => { const r = g.filter((x) => !ids.includes(x)); if (r.length && r.length < g.length && !g.some((x) => ARR.sd[x])) r.forEach((x) => (sd[x] = Math.min(6, 12 / r.length))); });
-  if (["cron", "act"].every((x) => ids.includes(x))) sd.flowc = 12; if (ids.includes("flowc")) ["cron", "act"].forEach((x) => (sd[x] = sd[x] || 6));
-  OPS.forEach((s) => { if (s.id === "ov" || !s.cards.some((k) => ids.includes(k.id))) return; let odd = null; [...cardsOf(s).map((k) => k.id).filter((x) => !ids.includes(x)), ""].forEach((x) => { if (x && half(x)) odd = odd ? null : x; else { if (odd) wd[odd] = true; odd = null; } }); });
-  els.forEach((el) => { const k = cardDef(el.dataset.k); if (!k) return; el.style.setProperty("--sd", sd[k.id] || sdOf(k)); el.classList.toggle("wd", wd[k.id] || wdOf(k)); });
-  mason(root); drawFlow();
-  if (hold) { const st = document.documentElement.style; st.overflowAnchor = "none"; scrollBy(0, hold.getBoundingClientRect().top - y0); setTimeout(() => (st.overflowAnchor = ""), 400); }
-  if (go) els.forEach((el) => { const a = R0.get(el), b = el.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top; if (Math.abs(dx) + Math.abs(dy) < 2 || b.bottom < -80 || b.top > innerHeight + 80) return;
-    const far = Math.abs(dy) > 420; el.animate([far ? { opacity: 0, transform: `translateY(${dy > 0 ? 54 : -54}px)` } : { transform: `translate(${dx}px, ${dy}px)` }, { opacity: 1, transform: "none" }], { duration: far ? 700 : 620, easing: MO_E }); });
 }
 function spWatch() {
   const p = DKP; DKP = DK; if (!DK || !p || p === DK || document.hidden) return;
@@ -3960,7 +4218,7 @@ function rerender() {
         $$("[data-cu]", el).forEach((e, i) => { const to = +e.dataset.cu, d = +(e.dataset.d || 0); if (old[i] != null && old[i] !== to) { const f = (v) => (d ? (+v).toFixed(d) : int(v)); e.dataset.v = to; odo(e, f(old[i]), f(to)); if (!RM.matches) { e.classList.remove("wash"); void e.offsetWidth; e.classList.add("wash"); clearTimeout(e._w); e._w = setTimeout(() => e.classList.remove("wash"), 1700); } } });
       }); });
   });
-  deskUp(); spWatch(); fanGo(); updatePigs(); KG.mount(); drawFlow(); pmini(); placePills(); mountPulses();
+  deskUp(); PK.check(); spWatch(); fanGo(); updatePigs(); KG.mount(); drawFlow(); pmini(); placePills(); mountPulses();
   const qb = $("#qpop")._b; if (qb && !qb.isConnected) hideQ();
   if (!document.body.classList.contains("menu-open")) { const secs = CENTERS[CUR]; $$("#secmenu a").forEach((a) => { const s = secs.find((x) => x.id === a.dataset.sec), sp = $("span", a); if (s && sp) sp.textContent = hintOf(s); }); }
   if (sheetKey && SHEETS[sheetKey] && !sheetLock()) { try { const d = SHEETS[sheetKey](sheetArg), b = $("#sh-b"); if (d.h !== b._h) { const y = b.scrollTop, S = moSnap(b); b.innerHTML = d.h; b._h = d.h; b.scrollTop = y; moPlay(b, S); fanOn(b); } const pp = d.p || ""; if ($("#sh-p").textContent !== pp) $("#sh-p").textContent = pp; if (d.t && $("#sh-t").textContent !== d.t) $("#sh-t").textContent = d.t; } catch (e) { console.warn("細節頁", sheetKey, e); } }
@@ -3990,7 +4248,7 @@ const moKey = (e) => { const r = e.closest(".hb"); return r && !r.classList.cont
 const lvRun = (ms, fn) => { const s = performance.now(), f = (t) => { const k = clamp((t - s) / ms, 0, 1); fn(1 - Math.pow(1 - k, 3)); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
 const lvNums = (el) => $$(".kv", el).map((e) => { const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) if (/^[\d,]+(\.\d+)?$/.test(n.data.trim())) return n; return null; });
 const lvEnd = (s) => { const v = s ? parseFloat(s.lastElementChild.getAttribute("d").split(" ").pop()) : NaN; return isFinite(v) ? v : null; };
-const lvAt = (dot, s, y) => { dot.style.transform = `translateY(${-Math.max(4, s.viewBox.baseVal.height - y).toFixed(1)}px)`; };
+const lvAt = (dot, s, y) => { dot.style.bottom = `max(1px, calc(${((1 - y / s.viewBox.baseVal.height) * 100).toFixed(1)}% - 3px))`; };
 const lvH = (i) => parseFloat(i.style.getPropertyValue("--h")) || 0;
 function lvCd() { $$("[data-cd]").forEach((e) => { const s = Math.round(e.dataset.cd - now()); e.textContent = s > 0 && s < 3600 ? `−${Math.floor(s / 60)}:${two(s % 60)}` : ""; }); }
 function lvDress(el) {
@@ -4054,13 +4312,14 @@ async function refresh(force) {
     if (ok) { const bd = document.body; bd.classList.remove("beat"); void bd.offsetWidth; bd.classList.add("beat"); } } finally { busy = false; }
 }
 const qp = new URLSearchParams(location.search);
+document.fonts && document.fonts.load('500 16px "Inter"').catch(() => {});
 for (let i = 0; ; i++) { await pull(true); try { derive(); break; } catch (e) { console.warn("資料還沒齊", String(e)); } if (i) $("#v-ops").innerHTML = `<p class="empty" style="padding:60px 20px">資料還沒到，正在重試</p>`; await new Promise((r) => setTimeout(r, 2000)); }
 buildView("ops"); attnUI();
 if (qp.get("c") === "dx") { buildView("dx"); $("#v-ops").hidden = true; $("#v-dx").hidden = false; CUR = "dx"; document.body.dataset.c = "dx"; }
 buildNav(); spy();
 requestAnimationFrame(() => { placePills(); markSec(SEC[CUR], true); });
-document.fonts && document.fonts.ready.then(() => { placePills(); markSec(SEC[CUR], true); drawFlow(); });
-addEventListener("resize", () => { placePills(); markSec(SEC[CUR], true); drawFlow(); hideQ(); });
+document.fonts && document.fonts.ready.then(() => { placePills(); markSec(SEC[CUR], true); PK.size(); drawFlow(); });
+addEventListener("resize", () => { placePills(); markSec(SEC[CUR], true); PK.size(); drawFlow(); hideQ(); });
 let wasDesk = DESK.matches; DESK.addEventListener("change", () => { if (DESK.matches === wasDesk) return; wasDesk = DESK.matches; const c = CUR; $("#v-ops").innerHTML = ""; $("#v-dx").innerHTML = ""; buildView(c, true); buildNav(); spy(); placePills(); });
 setTimeout(() => document.body.classList.remove("first"), 1500);
 setInterval(tick, 1000);

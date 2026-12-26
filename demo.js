@@ -295,7 +295,7 @@ window.fetch = async (input, init) => {
 addEventListener("DOMContentLoaded", () => {
   const b = document.createElement("div"); b.className = "demo-badge"; b.textContent = TX.badge; b.title = TX.tip;
   const st = document.createElement("style");
-  st.textContent = ".demo-badge{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;padding:5px 12px;border-radius:999px;background:rgba(20,22,26,.78);color:#fff;font:600 12px/1.2 -apple-system,BlinkMacSystemFont,'PingFang TC',sans-serif;letter-spacing:.04em;pointer-events:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}@media (max-width:1079px){.demo-badge{bottom:calc(74px + env(safe-area-inset-bottom));transition:opacity .2s}body.sh-open .demo-badge{opacity:0}}";
+  st.textContent = "body.arr .demo-badge{opacity:0}.demo-badge{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;padding:5px 12px;border-radius:999px;background:rgba(20,22,26,.78);color:#fff;font:600 12px/1.2 -apple-system,BlinkMacSystemFont,'PingFang TC',sans-serif;letter-spacing:.04em;pointer-events:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}@media (max-width:1079px){.demo-badge{bottom:calc(74px + env(safe-area-inset-bottom));transition:opacity .2s}body.sh-open .demo-badge{opacity:0}}";
   document.head.appendChild(st); document.body.appendChild(b);
 });
 })();
