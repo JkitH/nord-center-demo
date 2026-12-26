@@ -3,7 +3,7 @@
    這裡把 fetch 接走，改由 demo-data.js 的快照（已換成假名字、假金額）回答：
    - 開頁時把快照裡所有時間平移到「現在」，日期標籤一起往後推；
    - 之後每次被問就往前模擬：接單心跳、正在跑的排程、硬體負荷、流量、收入都會自己動；
-   - Sppot 也會自己演：每分鐘巡一次，過一陣子有一支排程沒跑成，它去查、重跑（或停掉、交給代理）、修好、回報；
+   - Sppot 也會自己演：每分鐘巡一次；一打開幾秒就有一支排程沒跑成（變紅），它去查、重跑（或停掉、交給代理）的時候那條線會呼吸、有光點衝過去，修好變暗金；頭幾次接得比較快；
    - 按鈕（移除、手動跑、停止、套用設定）只在頁面上演，不連任何機器。 */
 (() => {
 "use strict";
@@ -20,7 +20,7 @@ const EN = D.lang === "en";
 const TX = EN ? { gen: "Model generating", doing: ["Model generating", "Model generating", "Tool: execute_code", "Tool: web_search", "Tool: read_file", "Waiting on tool", "API call #N completed"],
     act: "Demo: applied on screen only — no real settings were changed", nope: "Not available in the demo", badge: "Demo · fake data",
     tip: "This is a demo of the Nord Center war room: the data is fake and updates itself every 5 seconds. Buttons only act on this page and never reach a real machine.",
-    sp: { c: ": ", saw: "Noticed it", good: "Fixed", told: "Reported back", look: "checking why", look1: "Looked up why it failed", ok: "All good", work: "Handling 1 issue", done: "Just fixed", none: "Nothing has gone wrong today",
+    sp: { c: ": ", saw: "Noticed it", good: "Fixed", told: "Reported back", look: "checking why", see: "noticed it, on it now", look1: "Looked up why it failed", ok: "All good", work: "Handling 1 issue", done: "Just fixed", none: "Nothing has gone wrong today",
       day: (n, h) => `Fixed ${n} today, latest ${h}`, alert: "Cron failures 1", err: ["Connection timed out", "The site answered 502", "No reply from the model"], left: (p) => `${p}% left`, brief: "Find out why it failed and fix the cause; don't post twice",
       rerun: { s: "run", up: "Rerunning", x: () => "rerunning it", d: (n) => "Rerunning " + n, step: () => "Reran it once", how: () => "one rerun fixed it" },
       stop: { s: "chk", up: "Fixing", x: () => "stopped the stuck run; watching the next one", d: (n) => "Stopping " + n, step: () => "Stopped this run", how: () => "stopped the stuck run; fine since" },
@@ -29,7 +29,7 @@ const TX = EN ? { gen: "Model generating", doing: ["Model generating", "Model ge
   : { gen: "模型輸出中", doing: ["模型輸出中", "模型輸出中", "跑工具 execute_code", "跑工具 web_search", "跑工具 read_file", "等工具回應", "API call #N completed"],
     act: "展示版：只在畫面上套用，不會真的改設定", nope: "展示版沒有這個動作", badge: "展示版 · 假資料",
     tip: "這是 Nord Center 戰情室的展示版：資料是假的，畫面每 5 秒自己更新；按鈕只在這頁演，不會連到任何機器。",
-    sp: { c: "：", saw: "看到了", good: "好了", told: "回報你了", look: "在查原因", look1: "查了沒跑成的原因", ok: "一切正常", work: "正在處理 1 件", done: "剛處理好", none: "今天還沒出過事",
+    sp: { c: "：", saw: "看到了", good: "好了", told: "回報你了", look: "在查原因", see: "看到了，馬上處理", look1: "查了沒跑成的原因", ok: "一切正常", work: "正在處理 1 件", done: "剛處理好", none: "今天還沒出過事",
       day: (n, h) => `今天處理好 ${n} 件，最近 ${h}`, alert: "排程出錯 1", err: ["連線逾時", "網站回 502", "模型沒有回應"], left: (p) => `只剩 ${p}%`, brief: "查為什麼沒跑成，修根因、不要重複發",
       rerun: { s: "run", up: "重跑中", x: () => "正在重跑", d: (n) => "重跑 " + n, step: () => "重跑一次", how: () => "重跑一次就好了" },
       stop: { s: "chk", up: "處理中", x: () => "停掉卡住那次，等下一班", d: (n) => "停掉 " + n, step: () => "停掉這一次", how: () => "停掉卡住那次，後面正常" },
@@ -220,12 +220,12 @@ function simWidget(t) {
 
 /* ── 模擬：Sppot（now.json 的 desk，形狀跟真的一樣） ── */
 const P = TX.sp, bare = (n) => String(n).replace(/ ?[（(].*?[）)]/g, "").trim(), hm = (t) => { const d = loc(t); return `${two(d.getHours())}:${two(d.getMinutes())}`; }, keyOf = (p) => (p[0] + ":" + p[2]).toLowerCase();
-const SP = { t: now() - 21, cur: null, next: now() + 9, turn: 0, fixed: [], selfs: [], calm: 0, sum: 0 };
+const SP = { t: now() - 21, cur: null, next: now() + 4, turn: 0, fixed: [], selfs: [], calm: 0, sum: 0 };
 const some = (k) => { const ok = POOL.filter((p) => p[0] !== "Sppot"), big_ = ok.filter((p) => (C.hermes.agents || []).some((a) => a.name === p[0] && (a.jobs || []).length > 5)); return (big_.length ? big_ : ok)[Math.floor(k * (big_.length || ok.length))]; };
 const gone = (p, t, e, how) => { const w = P[how]; return { k: `run:${keyOf(p)}:${Math.round(t)}`, j: keyOf(p), n: bare(p[1]), s: "ok", x: w.how(p[0]), t: Math.round(t), e: Math.round(e), tl: [[Math.round(t), P.saw, ""], [Math.round(t + 25), w.step(p[0]), how === "card" ? P.brief : ""], [Math.round(e), P.good, ""], [Math.round(e + 3), P.told, ""]] }; };
-if (POOL.length > 6) { const t = now(); [["rerun", 4100, 210], ["card", 9800, 1500], ["stop", 14900, 640]].forEach(([how, a, d], i) => SP.fixed.push(gone(some((i * .29 + .13) % 1), t - a, t - a + d, how))); SP.sum = 3;
-  [2600, 7400, 12100].forEach((a, i) => { const p = some((i * .31 + .4) % 1); SP.selfs.push({ k: `run:${keyOf(p)}:${Math.round(t - a)}`, j: keyOf(p), n: bare(p[1]), t: Math.round(t - a), e: Math.round(t - a + 300 + i * 120) }); }); }
-const LEN = { rerun: [7, 24, 66], stop: [7, 22, 52], card: [7, 24, 84] };   // 幾秒後：看到、動手、修好
+if (POOL.length > 6) { const t = now(), d0 = loc(t); d0.setHours(0, 0, 0, 0); const z = Math.min(1, (t - d0 / 1000) * .9 / 14900); [["rerun", 4100, 210], ["card", 9800, 1500], ["stop", 14900, 640]].forEach(([how, a, d], i) => SP.fixed.push(gone(some((i * .29 + .13) % 1), t - a * z, t - (a - d) * z, how))); SP.sum = 3;
+  [2600, 7400, 12100].forEach((a, i) => { const p = some((i * .31 + .4) % 1); SP.selfs.push({ k: `run:${keyOf(p)}:${Math.round(t - a * z)}`, j: keyOf(p), n: bare(p[1]), t: Math.round(t - a * z), e: Math.round(t - (a - 300 - i * 120) * z) }); }); }
+const LEN = { rerun: [9, 21, 54], stop: [9, 21, 47], card: [9, 21, 62] };   // 幾秒後：開始查（在那之前是紅的）、動手、修好
 function failing(c, on, t) {   /* 沒跑成的那支：排程變紅、上面出現提醒；修好就收掉 */
   const cr = C.hermes.cron, a = (C.hermes.agents || []).find((x) => x.name === c.p[0]), b = { who: c.p[0], id: c.p[2], dk: "demo:" + c.p[2], name: c.p[1], n: 1, at: isoLocal(c.t0), st: "error", why: c.err };
   cr.bad = on ? [b] : []; if (a && a.cron) a.cron.bad = on ? [b] : []; const tr = C.atrack || (C.atrack = { on: [], done: [] }); C.alerts = on ? [[P.alert, "warn"]] : [];
@@ -234,16 +234,16 @@ function failing(c, on, t) {   /* 沒跑成的那支：排程變紅、上面出�
 function simDesk(t) {
   if (t - SP.t >= 60) SP.t += 60 * Math.floor((t - SP.t) / 60);
   let c = SP.cur, doing = null, up = null;
-  if (!c && t >= SP.next && POOL.length > 6) { const how = ["rerun", "card", "rerun", "stop"][SP.turn++ % 4]; let p = some(Math.random()); for (let i = 0; i < 9 && L.running.some((r) => r.job_id === p[2]); i++) p = some(Math.random()); c = SP.cur = { p, how, t0: t, err: pick(P.err), st: 0 }; failing(c, true, t); }
+  if (!c && t >= SP.next && POOL.length > 6) { const how = ["rerun", "card", "rerun", "stop"][SP.turn++ % 4]; let p = some(Math.random()); for (let i = 0; i < 9 && L.running.some((r) => r.job_id === p[2]); i++) p = some(Math.random()); c = SP.cur = { p, how, t0: t, err: pick(P.err), st: 0 }; SP.t = t; failing(c, true, t); }
   if (c) {
     const q = t - c.t0, W_ = P[c.how], [a, b, e] = LEN[c.how], n = bare(c.p[1]);
     if (c.st < 1 && q >= a) { c.st = 1; c.t1 = t; SP.t = t; }
     if (c.st < 2 && q >= b) { c.st = 2; c.t2 = t; if (c.how === "stop") L.running = L.running.filter((r) => r.job_id !== c.p[2]); else { const j = startJob(t, c.p); if (j && !L.running.some((r) => r.job_id === j.job_id)) { j._len = e - b; L.running.push(j); } } }
     if (c.st >= 1) doing = c.st === 1 ? { x: P.lookD(n), t: Math.round(c.t1), on: 1 } : { x: W_.d(n, c.p[0]), t: Math.round(c.t2), on: 1 };
-    if (q >= e || c.hand) { const f = gone(c.p, c.t1 || c.t0, t, c.how); f.tl[1][0] = Math.round(c.t2 || t); SP.fixed.unshift(f); SP.fixed = SP.fixed.slice(0, 8); SP.sum++; L.done = [{ agent: c.p[0], id: c.p[2], name: c.p[1], st: c.how === "stop" ? "stop" : "ok", at: t, by: c.how === "card" ? "auto" : "rerun" }].concat(L.done || []); delete L.jw[c.p[0] + ":" + c.p[2]]; failing(c, false, t); SP.cur = c = null; doing = null; SP.t = t; SP.calm = t + 45; SP.next = t + rnd(110, 170); }
+    if (q >= e || c.hand) { const f = gone(c.p, c.t0, t, c.how); f.tl[1][0] = Math.round(c.t2 || t); SP.fixed.unshift(f); SP.fixed = SP.fixed.slice(0, 8); SP.sum++; L.done = [{ agent: c.p[0], id: c.p[2], name: c.p[1], st: c.how === "stop" ? "stop" : "ok", at: t, by: c.how === "card" ? "auto" : "rerun" }].concat(L.done || []); delete L.jw[c.p[0] + ":" + c.p[2]]; failing(c, false, t); SP.cur = c = null; doing = null; SP.t = t; SP.calm = t + 45; SP.next = t + (SP.turn < 4 ? rnd(22, 34) : rnd(80, 130)); }
   }
-  const open = c && c.st ? [{ k: `run:${keyOf(c.p)}:${Math.round(c.t0)}`, j: keyOf(c.p), n: bare(c.p[1]), s: c.st === 1 ? "look" : P[c.how].s, x: c.st === 1 ? P.look : P[c.how].x(c.p[0]), w: c.st === 2 && c.how === "card" ? c.p[0] : "", t: Math.round(c.t1), tl: [[Math.round(c.t1), P.saw, c.err]].concat(c.st === 2 ? [[Math.round(c.t2), P[c.how].step(c.p[0]), c.how === "card" ? P.brief : ""]] : []) }] : [];
-  if (open.length) up = { id: "stk", why: c.st === 1 ? P.up : P[c.how].up, lv: "w", k: open[0].k };
+  const open = c ? [{ k: `run:${keyOf(c.p)}:${Math.round(c.t0)}`, j: keyOf(c.p), n: bare(c.p[1]), s: ["see", "look", P[c.how].s][c.st], x: [P.see, P.look, P[c.how].x(c.p[0])][c.st], w: c.st === 2 && c.how === "card" ? c.p[0] : "", t: Math.round(c.t0), tl: [[Math.round(c.t0), P.saw, c.err]].concat(c.st === 2 ? [[Math.round(c.t2), P[c.how].step(c.p[0]), c.how === "card" ? P.brief : ""]] : []) }] : [];
+  if (open.length) up = { id: "stk", why: c.st < 2 ? P.up : P[c.how].up, lv: "w", k: open[0].k };
   const F = SP.fixed, nas = (C.dev || {}).nas || {}, low = nas.total ? Math.round((nas.free / nas.total) * 100) : 99, mood = open.length ? "work" : t < SP.calm ? "done" : "ok";
   N.desk = { v: 1, t: Math.round(SP.t), mood, h: mood === "work" ? P.work : mood === "done" ? P.done : P.ok, s: open.length ? open[0].n + P.c + open[0].x : mood === "done" ? F[0].n + P.c + F[0].x : F.length ? P.day(SP.sum, hm(F[0].e)) : P.none,
     n: { done: SP.sum, self: SP.selfs.length, open: open.length, you: 0 }, open, fixed: F, selfs: SP.selfs, up: [up, low < 20 ? { id: "nas", why: P.left(low), lv: "", k: null } : null].filter(Boolean), kpi: ["spend", "local", "earn", "cron"], boost: P.boost.map(([n, s]) => ({ n, s })) };

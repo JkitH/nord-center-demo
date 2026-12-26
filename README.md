@@ -10,9 +10,11 @@ compute marketplace, plus Hermes agents, cron jobs, connected machines and costs
 - **A 3D core where every part is a number.** Ticks are cron jobs, dots are agents, arcs are the last patrol,
   GPU and memory, the rings are messages and daily usage. Hover for a short reading; click to enlarge it
   and open the details behind each part.
-- **Sppot, the agent that runs the page.** It patrols every minute. When a cron job fails, that job turns red,
-  Sppot looks up why, reruns it (or stops it, or hands it to another agent), then reports back on the page.
-  Wait about ten seconds after opening the page and you will see one.
+- **Colour shows how smoothly jobs run.** Silver is fine, dark red has failed, dark gold was rerun today.
+  While a job is being fixed its whole line breathes and fast dots shoot from the core to that job.
+- **Sppot, the agent that runs the page.** It patrols every minute. When a cron job fails, Sppot looks up why,
+  reruns it (or stops it, or hands it to another agent), then reports back on the page. Repairs are simulated
+  here: the first one starts about five seconds after you open the page and takes about a minute.
 - **Knowledge web.** Notes as a star map: folders sit together, real links are bright, similar titles are faint.
 - **Compute Exchange.** The second tab: jobs, earnings and the models being hosted.
 
